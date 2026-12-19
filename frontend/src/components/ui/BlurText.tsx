@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useMemo } from 'react';
 type BlurTextProps = {
   text?: string;
   as?: 'p' | 'span' | 'div';
+  immediate?: boolean;
   delay?: number;
   className?: string;
   animateBy?: 'words' | 'letters';
@@ -33,6 +34,7 @@ const buildKeyframes = (
 const BlurText: React.FC<BlurTextProps> = ({
   text = '',
   as = 'p',
+  immediate = false,
   delay = 200,
   className = '',
   animateBy = 'words',
@@ -46,11 +48,11 @@ const BlurText: React.FC<BlurTextProps> = ({
   stepDuration = 0.35
 }) => {
   const elements = animateBy === 'words' ? text.split(' ') : text.split('');
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(immediate);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!ref.current) return;
+    if (immediate || !ref.current) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -62,20 +64,20 @@ const BlurText: React.FC<BlurTextProps> = ({
     );
     observer.observe(ref.current);
     return () => observer.disconnect();
-  }, [threshold, rootMargin]);
+  }, [immediate, threshold, rootMargin]);
 
   const defaultFrom = useMemo(
     () =>
-      direction === 'top' ? { filter: 'blur(10px)', opacity: 0, y: -50 } : { filter: 'blur(10px)', opacity: 0, y: 50 },
+      direction === 'top' ? { filter: 'blur(6px)', opacity: 0, y: -24 } : { filter: 'blur(6px)', opacity: 0, y: 24 },
     [direction]
   );
 
   const defaultTo = useMemo(
     () => [
       {
-        filter: 'blur(5px)',
-        opacity: 0.5,
-        y: direction === 'top' ? 5 : -5
+        filter: 'blur(2px)',
+        opacity: 0.6,
+        y: direction === 'top' ? 3 : -3
       },
       { filter: 'blur(0px)', opacity: 1, y: 0 }
     ],
@@ -112,7 +114,6 @@ const BlurText: React.FC<BlurTextProps> = ({
             onAnimationComplete={index === elements.length - 1 ? onAnimationComplete : undefined}
             style={{
               display: 'inline-block',
-              willChange: 'transform, filter, opacity'
             }}
           >
             {segment === ' ' ? '\u00A0' : segment}

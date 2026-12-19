@@ -2,14 +2,14 @@ import { motion } from 'framer-motion';
 import PageHeader from '@/components/PageHeader';
 import { viewportOnce } from '@/lib/animations';
 
-import escuela from '@/assets/escuela.jpeg';
-import entrada from '@/assets/entrada.webp';
-import patioColegio from '@/assets/patioColegio.jpg';
-import secretaria1 from '@/assets/secretaria.webp';
-import cocina1 from '@/assets/cocina.webp';
-import biblioteca1 from '@/assets/biblioteca.webp';
-import direccion1 from '@/assets/direccion.webp';
-import teatromalvinas from '@/assets/teatromalvinas.jpeg';
+import escuela from '@/assets/optimized/escuela.webp';
+import entrada from '@/assets/optimized/entrada.webp';
+import patioColegio from '@/assets/optimized/patioColegio.webp';
+import secretaria1 from '@/assets/optimized/secretaria.webp';
+import cocina1 from '@/assets/optimized/cocina.webp';
+import biblioteca1 from '@/assets/optimized/biblioteca.webp';
+import direccion1 from '@/assets/optimized/direccion.webp';
+import teatromalvinas from '@/assets/optimized/teatromalvinas.webp';
 
 const espacios = [
   { src: entrada, title: 'Acceso Principal', area: 'Manuel Acevedo 1864' },

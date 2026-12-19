@@ -1,9 +1,9 @@
-import patioColegio from '@/assets/patioColegio.jpg';
-import fotoalumnos from '@/assets/fotoalumnos.webp';
-import teatromalvinas from '@/assets/teatromalvinas.jpeg';
-import multimedios from '@/assets/multimedios.png';
-import programacion from '@/assets/programacion.png';
-import escuela from '@/assets/escuela.jpeg';
+import patioColegio from '@/assets/optimized/patioColegio.webp';
+import fotoalumnos from '@/assets/optimized/fotoalumnos.webp';
+import teatromalvinas from '@/assets/optimized/teatromalvinas.webp';
+import multimedios from '@/assets/optimized/multimedios.webp';
+import programacion from '@/assets/optimized/programacion.webp';
+import escuela from '@/assets/optimized/escuela.webp';
 
 export interface NewsItem {
   id: string;

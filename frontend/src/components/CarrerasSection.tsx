@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { ArrowRight, BookOpen, Building2, Clapperboard, Code2, Compass } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -19,10 +19,11 @@ import {
   SiFigma,
   SiTailwindcss,
 } from 'react-icons/si';
-import VocationalTest from './VocationalTest';
 import LogoLoop from '@/components/ui/LogoLoop';
 import { fadeUp, viewportOnce } from '@/lib/animations';
 import { cn } from '@/lib/utils';
+
+const VocationalTest = lazy(() => import('./VocationalTest'));
 
 interface SpotlightCardProps {
   children: ReactNode;
@@ -32,19 +33,31 @@ interface SpotlightCardProps {
 
 const SpotlightCard = ({ children, className, spotlightColor }: SpotlightCardProps) => {
   const ref = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+
+  const handleMouseEnter = () => {
+    rectRef.current = ref.current?.getBoundingClientRect() ?? null;
+  };
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     const element = ref.current;
     if (!element) return;
-    const rect = element.getBoundingClientRect();
+    const rect = rectRef.current ?? element.getBoundingClientRect();
+    rectRef.current = rect;
     element.style.setProperty('--mouse-x', `${event.clientX - rect.left}px`);
     element.style.setProperty('--mouse-y', `${event.clientY - rect.top}px`);
+  };
+
+  const handleMouseLeave = () => {
+    rectRef.current = null;
   };
 
   return (
     <div
       ref={ref}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className={cn('group relative h-full overflow-hidden rounded-xl', className)}
     >
       <div
@@ -330,7 +343,11 @@ const CarrerasSection = () => {
         </div>
       </div>
 
-      <VocationalTest open={isTestOpen} onOpenChange={setIsTestOpen} />
+      {isTestOpen && (
+        <Suspense fallback={null}>
+          <VocationalTest open={isTestOpen} onOpenChange={setIsTestOpen} />
+        </Suspense>
+      )}
     </section>
   );
 };

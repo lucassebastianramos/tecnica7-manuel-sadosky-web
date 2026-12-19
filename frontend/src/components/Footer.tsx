@@ -1,6 +1,6 @@
 import { Mail, MapPin, Facebook, Instagram, Youtube, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import logo from '../assets/escudotec.png';
+import logo from '../assets/optimized/escudotec.webp';
 
 const Footer = () => {
   const especialidades = [
@@ -35,7 +35,7 @@ const Footer = () => {
           <div className="space-y-6 lg:col-span-4">
             <div className="flex items-center gap-3">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white p-1.5">
-                <img src={logo} alt="Escudo E.E.S.T. N°7" className="h-full w-full object-contain" />
+                <img src={logo} alt="Escudo E.E.S.T. N°7" width={48} height={46} loading="lazy" decoding="async" className="h-full w-full object-contain" />
               </div>
               <div>
                 <h3 className="font-heading text-lg font-bold text-white leading-tight">

@@ -39,7 +39,7 @@ import {
   SiReact,
   SiFigma,
 } from 'react-icons/si';
-import escudotec from '@/assets/escudotec.png';
+import escudotec from '@/assets/optimized/escudotec.webp';
 
 const loginSchema = z.object({
   email: z.string().email({ message: 'Por favor, introducí un email válido.' }),

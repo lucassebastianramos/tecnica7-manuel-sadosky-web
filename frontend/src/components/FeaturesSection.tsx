@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
-import fotoalumnos from '@/assets/fotoalumnos.webp';
+import fotoalumnos from '@/assets/optimized/fotoalumnos.webp';
 
 const institutionalPillars = [
   {
@@ -76,7 +76,10 @@ const FeaturesSection = () => {
                 <img
                   src={fotoalumnos}
                   alt="Estudiantes de la E.E.S.T. N°7 Manuel Sadosky en actividad escolar"
+                  width={800}
+                  height={363}
                   loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               </div>

@@ -9,9 +9,9 @@ import PracticasProfesionales from '@/components/PracticasProfesionales';
 import ProyectosParticipaciones from '@/components/ProyectosParticipaciones';
 import ImageGallery from '@/components/ImageGallery';
 import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
-import programacionImg from '@/assets/programacion.png';
-import codificacionImg from '@/assets/codificacion.png';
-import fotoalumnosImg from '@/assets/fotoalumnos.webp';
+import programacionImg from '@/assets/optimized/programacion.webp';
+import codificacionImg from '@/assets/optimized/codificacion.webp';
+import fotoalumnosImg from '@/assets/optimized/fotoalumnos.webp';
 import horariosCicloSuperior from '@/assets/Horarios ciclo superior (2).xlsx';
 
 const tecnologias = [

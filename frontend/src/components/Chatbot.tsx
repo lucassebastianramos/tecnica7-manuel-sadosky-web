@@ -10,8 +10,12 @@ interface ChatMessage {
   text: string;
 }
 
-const Chatbot = () => {
-  const [isOpen, setIsOpen] = useState(false);
+interface ChatbotProps {
+  defaultOpen?: boolean;
+}
+
+const Chatbot = ({ defaultOpen = false }: ChatbotProps) => {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputValue, setInputValue] = useState('');
   const [sessionId, setSessionId] = useState('');

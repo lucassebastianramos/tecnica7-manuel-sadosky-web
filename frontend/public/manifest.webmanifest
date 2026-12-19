@@ -1,0 +1,22 @@
+{
+  "name": "E.E.S.T. N°7 Manuel Sadosky",
+  "short_name": "Técnica 7",
+  "description": "Escuela de Educación Secundaria Técnica N°7 Manuel Sadosky de Banfield, Lomas de Zamora. Tecnicaturas en Programación y Multimedios.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F9FB",
+  "theme_color": "#17408B",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

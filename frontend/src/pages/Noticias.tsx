@@ -4,7 +4,7 @@ import { Instagram, Newspaper, ExternalLink, ArrowRight, Calendar, Search } from
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/PageHeader';
-import escudotec from '@/assets/escudotec.png';
+import escudotec from '@/assets/optimized/escudotec.webp';
 import { schoolNewsData } from '@/lib/newsData';
 import { fadeUp, viewportOnce, EASE_SMOOTH } from '@/lib/animations';
 
@@ -53,6 +53,9 @@ const Noticias = () => {
               <img
                 src={escudotec}
                 alt="Escudo Técnica 7"
+                width={56}
+                height={54}
+                decoding="async"
                 className="h-14 w-14 shrink-0 rounded-xl border border-border bg-surface p-1 object-contain"
               />
               <div className="min-w-0 space-y-1">
@@ -129,7 +132,10 @@ const Noticias = () => {
                   <img
                     src={news.image}
                     alt={news.title}
+                    width={800}
+                    height={500}
                     loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>

@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /sistema-de-gestion
+Disallow: /campus/
+Disallow: /login
+
+Sitemap: https://tecnica7ldz.edu.ar/sitemap.xml

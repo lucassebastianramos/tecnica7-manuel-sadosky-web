@@ -1,8 +1,8 @@
 import { ArrowUpRight, Calendar, Users, Vote, CheckCircle2, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
-import UnidosPorLaLibertad from '@/assets/UnidosPorLaLibertad.jpeg';
-import CrearMasLibertad from '@/assets/Crear+Libertad.jpeg';
-import LapizNegroFoto from '@/assets/AvanceEstudiantil.jpg';
+import UnidosPorLaLibertad from '@/assets/optimized/UnidosPorLaLibertad.webp';
+import CrearMasLibertad from '@/assets/optimized/CrearLibertad.webp';
+import LapizNegroFoto from '@/assets/optimized/LapizNegro.webp';
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/PageHeader';
 import { staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';

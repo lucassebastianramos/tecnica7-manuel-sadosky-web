@@ -1,20 +1,13 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X, Mail, MapPin, LogOut, LayoutDashboard } from 'lucide-react';
+import { Menu, X, Mail, MapPin, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
-import logo from '../assets/logo.png';
+import logo from '../assets/optimized/logo.webp';
+
+const UserMenuDropdown = lazy(() => import('./UserMenuDropdown'));
 
 const navLinks = [
   { name: 'Inicio', href: '/' },
@@ -55,36 +48,9 @@ const Header = () => {
     }
 
     return (
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="relative h-9 w-9 rounded-full" aria-label="Menú de usuario">
-            <Avatar className="h-9 w-9 border border-border">
-              <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
-                {user.email.charAt(0).toUpperCase()}
-              </AvatarFallback>
-            </Avatar>
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-56" align="end" forceMount>
-          <DropdownMenuLabel className="font-normal">
-            <div className="flex flex-col space-y-1">
-              <p className="text-sm font-medium leading-none capitalize">{user.role}</p>
-              <p className="truncate text-xs leading-none text-muted-foreground">{user.email}</p>
-            </div>
-          </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem asChild>
-            <Link to="/dashboard" className="flex items-center">
-              <LayoutDashboard className="mr-2 h-4 w-4" />
-              <span>Panel</span>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={logout}>
-            <LogOut className="mr-2 h-4 w-4" />
-            <span>Cerrar sesión</span>
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <Suspense fallback={<div className="h-9 w-9 rounded-full bg-secondary" />}>
+        <UserMenuDropdown email={user.email} role={user.role} onLogout={logout} />
+      </Suspense>
     );
   };
 
@@ -121,7 +87,7 @@ const Header = () => {
         <div className="flex items-center justify-between gap-4">
           {/* Brand */}
           <Link to="/" className="flex min-w-0 items-center gap-2.5 shrink-0">
-            <img src={logo} alt="Escudo de la E.E.S.T. N°7" className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 object-contain" />
+            <img src={logo} alt="Escudo de la E.E.S.T. N°7" width={44} height={40} decoding="async" className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 object-contain" />
             <div className="min-w-0">
               <span className="block font-heading text-sm font-bold leading-tight text-foreground sm:text-base">
                 E.E.S.T. N°7
@@ -228,11 +194,9 @@ const Header = () => {
                   {isAuthenticated && user ? (
                     <div className="flex items-center justify-between rounded-lg border border-border px-3 py-2 sm:flex-1">
                       <div className="flex min-w-0 items-center gap-2.5">
-                        <Avatar className="h-8 w-8 shrink-0">
-                          <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
-                            {user.email.charAt(0).toUpperCase()}
-                          </AvatarFallback>
-                        </Avatar>
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+                          {user.email.charAt(0).toUpperCase()}
+                        </div>
                         <div className="min-w-0">
                           <p className="text-xs font-semibold capitalize text-foreground">{user.role}</p>
                           <p className="truncate text-xs text-muted-foreground">{user.email}</p>

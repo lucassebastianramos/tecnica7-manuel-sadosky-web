@@ -76,7 +76,7 @@ out/
 
 # Gatsby specific files
 .cache/
-public
+/public/
 
 # Nuxt specific files
 .nuxt/

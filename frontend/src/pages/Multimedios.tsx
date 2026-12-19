@@ -9,9 +9,9 @@ import PracticasProfesionales from '@/components/PracticasProfesionales';
 import ProyectosParticipaciones from '@/components/ProyectosParticipaciones';
 import ImageGallery from '@/components/ImageGallery';
 import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
-import multimediosImg from '@/assets/multimedios.png';
-import teatromalvinasImg from '@/assets/teatromalvinas.jpeg';
-import multimediaImg from '@/assets/multimedia.png';
+import multimediosImg from '@/assets/optimized/multimedios.webp';
+import teatromalvinasImg from '@/assets/optimized/teatromalvinas.webp';
+import multimediaImg from '@/assets/optimized/multimedia.webp';
 import horariosCicloSuperior from '@/assets/Horarios ciclo superior (2).xlsx';
 
 const talleres = [

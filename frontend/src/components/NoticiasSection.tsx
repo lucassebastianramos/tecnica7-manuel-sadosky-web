@@ -4,7 +4,7 @@ import { Instagram, ExternalLink, ArrowRight, Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { fadeUp, viewportOnce } from '@/lib/animations';
-import escudotec from '@/assets/escudotec.png';
+import escudotec from '@/assets/optimized/escudotec.webp';
 import { schoolNewsData } from '@/lib/newsData';
 
 type CategoryFilter = 'Todas' | 'Especialidades' | 'Institucional' | 'Comunidad' | 'Innovación';
@@ -90,7 +90,10 @@ const NoticiasSection = () => {
                 <img
                   src={news.image}
                   alt={news.title}
+                  width={800}
+                  height={500}
                   loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                 />
               </div>
@@ -157,6 +160,10 @@ const NoticiasSection = () => {
                 <img
                   src={escudotec}
                   alt="Escudo de la Técnica 7"
+                  width={56}
+                  height={54}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-contain"
                 />
               </div>

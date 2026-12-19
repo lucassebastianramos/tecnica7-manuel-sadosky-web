@@ -10,15 +10,24 @@ export default defineConfig(({ mode }) => {
   build: {
     outDir: '../frontend-dist',
     emptyOutDir: true,
-    chunkSizeWarningLimit: 1100,
+    target: 'es2020',
+    cssCodeSplit: true,
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
-        // Un solo chunk vendor: dividir node_modules a mano genera ciclos entre
-        // chunks (vendor-react <-> vendor-charts) y errores TDZ en produccion
-        // ("Cannot access 'X' before initialization"). Un chunk unico no puede
-        // tener ciclos porque node_modules nunca importa codigo de src.
+        // Dejamos que Rollup divida automáticamente las dependencias por ruta lazy
+        // (recharts, zod, react-hook-form, react-icons/fa quedan aisladas en sus rutas)
+        // para evitar un vendor monolítico de >1MB en la carga inicial sin generar ciclos TDZ.
         manualChunks(id: string): string | undefined {
-          if (id.includes('node_modules')) return 'vendor';
+          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/scheduler/')) {
+            return 'react-core';
+          }
+          if (id.includes('node_modules/react-router')) {
+            return 'router';
+          }
+          if (id.includes('node_modules/framer-motion')) {
+            return 'motion';
+          }
           return undefined;
         },
       },

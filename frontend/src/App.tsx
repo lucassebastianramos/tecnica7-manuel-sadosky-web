@@ -1,15 +1,18 @@
 import { Suspense, lazy } from "react";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { MotionConfig } from "framer-motion";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import ScrollToTop from "./components/ScrollToTop";
+import RouteSEO from "./components/RouteSEO";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicLayout from "./components/layouts/PublicLayout";
 import Index from "./pages/Index";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/optimized/logo.webp";
+
+const Sonner = lazy(() =>
+  import("@/components/ui/sonner").then((module) => ({ default: module.Toaster }))
+);
 
 const CicloBasico = lazy(() => import("./pages/CicloBasico"));
 const Programacion = lazy(() => import("./pages/Programacion"));
@@ -58,19 +61,21 @@ const PageLoader = () => (
     aria-live="polite"
     aria-label="Cargando página"
   >
-    <img src={logo} alt="" className="h-16 w-16 animate-pulse" />
+    <img src={logo} alt="" width={64} height={58} className="h-16 w-16 animate-pulse object-contain" />
     <span className="text-sm font-medium text-muted-foreground">Cargando…</span>
   </div>
 );
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
+  <MotionConfig reducedMotion="user">
+    <QueryClientProvider client={queryClient}>
+      <Suspense fallback={null}>
+        <Sonner />
+      </Suspense>
       <AuthProvider>
         <BrowserRouter>
           <ScrollToTop />
+          <RouteSEO />
           <Suspense fallback={<PageLoader />}>
             <Routes>
               {/* Rutas públicas con chrome compartido (Header/Footer) */}
@@ -127,8 +132,8 @@ const App = () => (
           </Suspense>
         </BrowserRouter>
       </AuthProvider>
-    </TooltipProvider>
-  </QueryClientProvider>
+    </QueryClientProvider>
+  </MotionConfig>
 );
 
 export default App;

@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import BlurText from './ui/BlurText';
 import Squares from './ui/Squares';
-import escuelaImg from '@/assets/escuela.jpeg';
+import escuelaImg from '@/assets/optimized/escuela.webp';
 
 const HeroSection = () => {
   const nextYear = new Date().getFullYear() + 1;
@@ -43,9 +43,9 @@ const HeroSection = () => {
           {/* Editorial Lead Column */}
           <div className="min-w-0 space-y-6 lg:col-span-7">
             <motion.p
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: 'easeOut' }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
               className="font-mono text-[11px] font-medium uppercase tracking-widest text-slate-400 sm:text-xs"
             >
               E.E.S.T. N°7 &ldquo;Manuel Sadosky&rdquo; &middot; Banfield &middot; Fundada en 1911
@@ -57,27 +57,28 @@ const HeroSection = () => {
             >
               <BlurText
                 as="span"
+                immediate
                 text="Educación técnica pública en"
-                delay={90}
-                stepDuration={0.3}
+                delay={35}
+                stepDuration={0.2}
                 animateBy="words"
                 direction="top"
                 className="inline-flex"
               />{' '}
               <motion.span
                 className="inline-block text-sky-300"
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.35, ease: 'easeOut' }}
+                transition={{ duration: 0.28, delay: 0.14, ease: 'easeOut' }}
               >
                 Programación y Multimedios.
               </motion.span>
             </h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.45, ease: 'easeOut' }}
+              transition={{ duration: 0.28, delay: 0.16, ease: 'easeOut' }}
               className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg"
             >
               Secundaria técnica pública y gratuita de la Provincia de Buenos Aires.
@@ -86,9 +87,9 @@ const HeroSection = () => {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.55, ease: 'easeOut' }}
+              transition={{ duration: 0.25, delay: 0.2, ease: 'easeOut' }}
               className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center"
             >
               <Button
@@ -123,9 +124,9 @@ const HeroSection = () => {
 
             {/* Verified institutional facts ledger */}
             <motion.dl
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.65, ease: 'easeOut' }}
+              transition={{ duration: 0.28, delay: 0.24, ease: 'easeOut' }}
               className="grid grid-cols-3 gap-4 border-t border-slate-800 pt-6 sm:gap-8"
             >
               <div>
@@ -155,18 +156,23 @@ const HeroSection = () => {
             </motion.dl>
           </div>
 
-          {/* Real School Photography & Enrollment Panel */}
+          {/* Real School Photography & Enrollment Panel (immediate opacity:1 for optimal LCP) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.4, ease: 'easeOut' }}
+            initial={{ y: 10 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
             className="min-w-0 lg:col-span-5"
           >
-            <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/95 shadow-2xl backdrop-blur-sm">
+            <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/95 shadow-2xl">
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
                 <img
                   src={escuelaImg}
                   alt="Edificio de la Escuela de Educación Secundaria Técnica N°7 Manuel Sadosky en Banfield"
+                  width={960}
+                  height={720}
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent px-4 py-3">

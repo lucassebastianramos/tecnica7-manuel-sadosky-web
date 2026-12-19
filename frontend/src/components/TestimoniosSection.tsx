@@ -2,10 +2,10 @@ import { motion } from 'framer-motion';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Linkedin } from 'lucide-react';
 import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
-import fotoLucas from '@/assets/fotoperfilgato.jpg';
-import fotoAbril from '@/assets/ftotoperfilAgua.webp';
-import fotoAlejo from '@/assets/fotoperfilworms.jpg';
-import fotoJuan from '@/assets/fotoperfilzorro.jpg';
+import fotoLucas from '@/assets/optimized/avatar-lucas.webp';
+import fotoAbril from '@/assets/optimized/avatar-abril.webp';
+import fotoAlejo from '@/assets/optimized/avatar-alejo.webp';
+import fotoJuan from '@/assets/optimized/avatar-juan.webp';
 
 const testimonios = [
   {
@@ -89,7 +89,7 @@ const TestimoniosSection = () => {
               <figcaption className="mt-6 flex items-center justify-between gap-4 border-t border-border pt-4">
                 <div className="flex min-w-0 items-center gap-3.5">
                   <Avatar className="h-11 w-11 shrink-0 border border-border">
-                    <AvatarImage src={item.avatar} alt={item.nombre} />
+                    <AvatarImage src={item.avatar} alt={item.nombre} width={44} height={44} loading="lazy" decoding="async" />
                     <AvatarFallback className="bg-primary/10 font-semibold text-primary">
                       {item.nombre.charAt(0)}
                     </AvatarFallback>
