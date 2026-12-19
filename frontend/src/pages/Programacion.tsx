@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Cpu, Code, Smartphone, Globe, Database, Shield, Briefcase, Download, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -7,6 +8,7 @@ import SalidaLaboral from '@/components/SalidaLaboral';
 import PracticasProfesionales from '@/components/PracticasProfesionales';
 import ProyectosParticipaciones from '@/components/ProyectosParticipaciones';
 import ImageGallery from '@/components/ImageGallery';
+import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
 import programacionImg from '@/assets/programacion.png';
 import codificacionImg from '@/assets/codificacion.png';
 import fotoalumnosImg from '@/assets/fotoalumnos.webp';
@@ -71,7 +73,13 @@ const Programacion = () => {
 
       <div className="container mx-auto space-y-10 py-12 lg:py-16">
         {/* Overview & Stack */}
-        <section className="grid gap-6 rounded-xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="grid gap-6 rounded-xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-12 lg:gap-10"
+        >
           <div className="space-y-4 lg:col-span-7">
             <h2 className="font-heading text-2xl font-bold text-foreground">
               ¿Qué abarca la tecnicatura?
@@ -94,17 +102,23 @@ const Programacion = () => {
               {tecnologias.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-md border border-border bg-surface px-3 py-1.5 font-mono text-xs font-medium text-foreground"
+                  className="rounded-md border border-border bg-surface px-3 py-1.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                 >
                   {tech}
                 </span>
               ))}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Horarios */}
-        <section className="rounded-xl border border-border bg-surface p-6 sm:p-8">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="rounded-xl border border-border bg-surface p-6 sm:p-8"
+        >
           <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
             <div className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -126,10 +140,16 @@ const Programacion = () => {
               </a>
             </Button>
           </div>
-        </section>
+        </motion.section>
 
         {/* Formato Consultora */}
-        <section className="rounded-xl border border-border border-l-4 border-l-primary bg-card p-6 sm:p-8 space-y-3">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="rounded-xl border border-border border-l-4 border-l-primary bg-card p-6 sm:p-8 space-y-3"
+        >
           <div className="flex items-center gap-2.5 text-primary">
             <Briefcase className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span className="font-mono text-xs font-semibold uppercase tracking-widest">
@@ -145,30 +165,48 @@ const Programacion = () => {
             aprendizaje basado en proyectos (ABP), recorren todo el ciclo de vida: relevamiento de
             requerimientos, diseño, programación, pruebas y mantenimiento.
           </p>
-        </section>
+        </motion.section>
 
         {/* Competencias */}
         <section className="space-y-6">
-          <div className="space-y-2">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="space-y-2"
+          >
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
               Áreas de formación
             </p>
             <h2 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
               Competencias del Técnico en Programación
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {competencias.map((comp) => (
-              <article key={comp.title} className="rounded-xl border border-border bg-card p-5 sm:p-6 space-y-3">
+              <motion.article
+                key={comp.title}
+                variants={staggerItem}
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.2 }}
+                className="rounded-xl border border-border bg-card p-5 space-y-3 transition-shadow hover:shadow-md sm:p-6"
+              >
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <comp.icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="font-heading text-lg font-bold text-foreground">{comp.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{comp.description}</p>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         </section>
 
         <PerfilEgreso
@@ -226,7 +264,13 @@ const Programacion = () => {
         />
 
         {/* CTA */}
-        <section className="rounded-xl border border-slate-800 bg-slate-950 p-6 text-white sm:p-8">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="rounded-xl border border-slate-800 bg-slate-950 p-6 text-white sm:p-8"
+        >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl space-y-2">
               <h2 className="font-heading text-2xl font-bold text-white">
@@ -251,7 +295,7 @@ const Programacion = () => {
               </Button>
             </div>
           </div>
-        </section>
+        </motion.section>
       </div>
     </div>
   );

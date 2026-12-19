@@ -1,6 +1,8 @@
 import { ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
 import fotoalumnos from '@/assets/fotoalumnos.webp';
 
 const institutionalPillars = [
@@ -45,8 +47,14 @@ const FeaturesSection = () => {
     >
       <div className="container mx-auto">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Sticky Editorial Column + Real Photo */}
-          <div className="min-w-0 space-y-6 lg:col-span-5">
+          {/* Left Editorial Column + Real Photo */}
+          <motion.div
+            className="min-w-0 space-y-6 lg:col-span-5"
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+          >
             <div className="space-y-3">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
                 02 &middot; Identidad Institucional
@@ -63,7 +71,7 @@ const FeaturesSection = () => {
               </p>
             </div>
 
-            <figure className="overflow-hidden rounded-xl border border-border bg-card">
+            <figure className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
                 <img
                   src={fotoalumnos}
@@ -95,13 +103,23 @@ const FeaturesSection = () => {
                 <Link to="/bolsa-trabajo">Pasantías y Bolsa de Trabajo</Link>
               </Button>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right Structured Ledger */}
+          {/* Right Structured Ledger with staggered reveal */}
           <div className="min-w-0 lg:col-span-7">
-            <div className="divide-y divide-border rounded-xl border border-border bg-card">
+            <motion.div
+              className="divide-y divide-border rounded-xl border border-border bg-card shadow-sm"
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+            >
               {institutionalPillars.map((pillar) => (
-                <article key={pillar.number} className="grid gap-3 p-5 sm:grid-cols-[3.5rem_1fr] sm:gap-4 sm:p-6">
+                <motion.article
+                  key={pillar.number}
+                  variants={staggerItem}
+                  className="grid gap-3 p-5 transition-colors hover:bg-surface/40 sm:grid-cols-[3.5rem_1fr] sm:gap-4 sm:p-6"
+                >
                   <span className="font-mono text-sm font-semibold text-primary">
                     {pillar.number}
                   </span>
@@ -113,9 +131,9 @@ const FeaturesSection = () => {
                       {pillar.description}
                     </p>
                   </div>
-                </article>
+                </motion.article>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

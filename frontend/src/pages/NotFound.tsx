@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import FuzzyText from '@/components/ui/FuzzyText';
 
 const NotFound = () => {
   const location = useLocation();
@@ -13,10 +14,18 @@ const NotFound = () => {
   return (
     <div className="flex min-h-[75vh] items-center justify-center bg-background px-4 pt-32 pb-16">
       <div className="max-w-md space-y-5 text-center">
-        <p className="font-mono text-sm font-semibold uppercase tracking-widest text-primary">
-          Error 404
-        </p>
-        <h1 className="font-heading text-3xl font-extrabold text-foreground sm:text-4xl">
+        <div className="flex justify-center overflow-hidden">
+          <FuzzyText
+            fontSize="clamp(4rem, 14vw, 6.5rem)"
+            fontWeight={800}
+            color="#17408B"
+            baseIntensity={0.14}
+            hoverIntensity={0.4}
+          >
+            404
+          </FuzzyText>
+        </div>
+        <h1 className="font-heading text-2xl font-extrabold text-foreground sm:text-3xl">
           Página no encontrada
         </h1>
         <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">

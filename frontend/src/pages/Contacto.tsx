@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   Mail,
   MapPin,
@@ -16,6 +17,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import PageHeader from '@/components/PageHeader';
+import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
 import {
   Accordion,
   AccordionContent,
@@ -151,51 +153,67 @@ const ContactoPage = () => {
                   Información de Contacto
                 </h2>
 
-                <div className="grid gap-4">
+                <motion.div
+                  variants={staggerContainer}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={viewportOnce}
+                  className="grid gap-4"
+                >
                   {contactInfo.map((info) => (
-                    <Card key={info.title} className="card-elegant">
-                      <CardContent className="p-5">
-                        <div className="flex items-start gap-4">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                            <info.icon className="h-5 w-5" aria-hidden="true" />
-                          </div>
-                          <div className="min-w-0 space-y-1">
-                            <h3 className="font-heading text-base font-bold text-foreground">
-                              {info.title}
-                            </h3>
-                            <div className="space-y-0.5">
-                              {info.details.map((detail) =>
-                                info.isEmail ? (
-                                  <a
-                                    key={detail}
-                                    href={`mailto:${detail}`}
-                                    className="block break-all text-sm font-medium text-primary hover:underline sm:break-normal"
-                                  >
-                                    {detail}
-                                  </a>
-                                ) : (
-                                  <p key={detail} className="text-sm font-medium text-foreground">
-                                    {detail}
-                                  </p>
-                                )
-                              )}
+                    <motion.div key={info.title} variants={staggerItem} whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
+                      <Card className="card-elegant">
+                        <CardContent className="p-5">
+                          <div className="flex items-start gap-4">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                              <info.icon className="h-5 w-5" aria-hidden="true" />
                             </div>
-                            <p className="text-xs text-muted-foreground">{info.description}</p>
+                            <div className="min-w-0 space-y-1">
+                              <h3 className="font-heading text-base font-bold text-foreground">
+                                {info.title}
+                              </h3>
+                              <div className="space-y-0.5">
+                                {info.details.map((detail) =>
+                                  info.isEmail ? (
+                                    <a
+                                      key={detail}
+                                      href={`mailto:${detail}`}
+                                      className="block break-all text-sm font-medium text-primary hover:underline sm:break-normal"
+                                    >
+                                      {detail}
+                                    </a>
+                                  ) : (
+                                    <p key={detail} className="text-sm font-medium text-foreground">
+                                      {detail}
+                                    </p>
+                                  )
+                                )}
+                              </div>
+                              <p className="text-xs text-muted-foreground">{info.description}</p>
+                            </div>
                           </div>
-                        </div>
-                      </CardContent>
-                    </Card>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
                   ))}
-                </div>
+                </motion.div>
               </div>
 
               {/* Social Media */}
-              <div className="space-y-4">
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                className="space-y-4"
+              >
                 <h2 className="font-heading text-xl font-bold text-foreground">Redes oficiales</h2>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {socialLinks.map((link) => (
-                    <a
+                    <motion.a
                       key={link.name}
+                      whileHover={{ y: -2 }}
+                      transition={{ duration: 0.2 }}
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -209,13 +227,19 @@ const ContactoPage = () => {
                         </div>
                       </div>
                       <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                    </a>
+                    </motion.a>
                   ))}
                 </div>
-              </div>
+              </motion.div>
 
               {/* Map */}
-              <Card className="card-elegant overflow-hidden">
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+              >
+                <Card className="card-elegant overflow-hidden">
                 <div className="flex flex-col justify-between gap-2 border-b border-border bg-surface p-4 sm:flex-row sm:items-center">
                   <div className="flex items-start gap-2 text-xs font-semibold text-foreground sm:items-center sm:text-sm">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary sm:mt-0" aria-hidden="true" />
@@ -246,11 +270,18 @@ const ContactoPage = () => {
                   />
                 </CardContent>
               </Card>
+              </motion.div>
             </div>
 
             {/* Contact Form & FAQ */}
             <div className="min-w-0 space-y-8 lg:col-span-6">
-              <Card className="card-elegant">
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+              >
+                <Card className="card-elegant">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2.5 font-heading text-xl text-foreground sm:text-2xl">
                     <MessageCircle className="h-5 w-5 text-primary" aria-hidden="true" />
@@ -370,28 +401,36 @@ const ContactoPage = () => {
                   </form>
                 </CardContent>
               </Card>
+              </motion.div>
 
-              <Card className="card-elegant">
-                <CardHeader>
-                  <CardTitle className="font-heading text-xl text-foreground sm:text-2xl">
-                    Preguntas Frecuentes
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <Accordion type="single" collapsible className="w-full">
-                    {faqItems.map((item, index) => (
-                      <AccordionItem value={`item-${index}`} key={item.question}>
-                        <AccordionTrigger className="text-left text-sm font-semibold sm:text-base">
-                          {item.question}
-                        </AccordionTrigger>
-                        <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
-                          {item.answer}
-                        </AccordionContent>
-                      </AccordionItem>
-                    ))}
-                  </Accordion>
-                </CardContent>
-              </Card>
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+              >
+                <Card className="card-elegant">
+                  <CardHeader>
+                    <CardTitle className="font-heading text-xl text-foreground sm:text-2xl">
+                      Preguntas Frecuentes
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Accordion type="single" collapsible className="w-full">
+                      {faqItems.map((item, index) => (
+                        <AccordionItem value={`item-${index}`} key={item.question}>
+                          <AccordionTrigger className="text-left text-sm font-semibold sm:text-base">
+                            {item.question}
+                          </AccordionTrigger>
+                          <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                            {item.answer}
+                          </AccordionContent>
+                        </AccordionItem>
+                      ))}
+                    </Accordion>
+                  </CardContent>
+                </Card>
+              </motion.div>
             </div>
           </div>
         </div>

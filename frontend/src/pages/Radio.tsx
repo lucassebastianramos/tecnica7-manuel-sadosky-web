@@ -1,7 +1,9 @@
+import { motion } from 'framer-motion';
 import { Radio as RadioIcon, Mic, Users, Lightbulb, ExternalLink, ArrowRight, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/PageHeader';
+import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
 
 const historicalRadios = [
   { name: 'Viveza Criolla', url: 'https://www.youtube.com/@VivezaCriolla1204' },
@@ -47,20 +49,38 @@ const Radio = () => {
 
       <div className="container mx-auto space-y-12 py-12 lg:py-16">
         {/* Objetivos */}
-        <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <motion.section
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="grid grid-cols-1 gap-4 md:grid-cols-3"
+        >
           {objetivos.map((objetivo) => (
-            <article key={objetivo.title} className="rounded-xl border border-border bg-card p-6 space-y-3">
+            <motion.article
+              key={objetivo.title}
+              variants={staggerItem}
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.2 }}
+              className="rounded-xl border border-border bg-card p-6 space-y-3 transition-shadow hover:shadow-md"
+            >
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <objetivo.icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <h2 className="font-heading text-lg font-bold text-foreground">{objetivo.title}</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">{objetivo.description}</p>
-            </article>
+            </motion.article>
           ))}
-        </section>
+        </motion.section>
 
         {/* Proyecto Radial + Impacto */}
-        <section className="grid gap-6 rounded-xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="grid gap-6 rounded-xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-12 lg:gap-10"
+        >
           <div className="space-y-4 lg:col-span-7">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
               Nuestro proyecto
@@ -95,10 +115,16 @@ const Radio = () => {
               </ul>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Canal Oficial en YouTube (reemplaza el iframe roto CHANNEL_ID) */}
-        <section className="rounded-xl border border-slate-800 bg-slate-950 p-6 text-white sm:p-8">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="rounded-xl border border-slate-800 bg-slate-950 p-6 text-white sm:p-8"
+        >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-sky-300">
@@ -130,11 +156,17 @@ const Radio = () => {
               </a>
             </Button>
           </div>
-        </section>
+        </motion.section>
 
         {/* Radios Históricas */}
         <section className="space-y-6">
-          <div className="space-y-2">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="space-y-2"
+          >
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
               Archivo estudiantil
             </p>
@@ -144,16 +176,25 @@ const Radio = () => {
             <p className="text-sm text-muted-foreground sm:text-base">
               Canales producidos por promociones anteriores de la tecnicatura en Multimedios.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {historicalRadios.map((radio) => (
-              <a
+              <motion.a
                 key={radio.name}
+                variants={staggerItem}
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.2 }}
                 href={radio.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/50 hover:bg-surface/60"
+                className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/50 hover:bg-surface/60 hover:shadow-md"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -167,13 +208,19 @@ const Radio = () => {
                   </div>
                 </div>
                 <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
-              </a>
+              </motion.a>
             ))}
-          </div>
+          </motion.div>
         </section>
 
         {/* CTA */}
-        <section className="rounded-xl border border-border bg-surface p-6 sm:p-8">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="rounded-xl border border-border bg-surface p-6 sm:p-8"
+        >
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <h2 className="font-heading text-xl font-bold text-foreground">
@@ -194,7 +241,7 @@ const Radio = () => {
               </Button>
             </div>
           </div>
-        </section>
+        </motion.section>
       </div>
     </div>
   );

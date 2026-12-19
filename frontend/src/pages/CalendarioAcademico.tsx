@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowDown,
   ArrowUp,
@@ -12,6 +13,7 @@ import { calendarData } from '@/lib/calendarData';
 import CalendarMonth from '@/components/CalendarMonth';
 import PageHeader from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
+import { fadeUp, staggerContainer, staggerItem, viewportOnce, EASE_SMOOTH } from '@/lib/animations';
 
 const anexosABC = [
   {
@@ -167,7 +169,13 @@ const CalendarioAcademico = () => {
 
       <div className="container mx-auto space-y-14 py-12 lg:py-16">
         {/* Anexos Oficiales Portal ABC */}
-        <section className="rounded-xl border border-border bg-card p-5 sm:p-8">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="rounded-xl border border-border bg-card p-5 sm:p-8"
+        >
           <div className="mb-6 flex flex-col gap-4 border-b border-border pb-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl space-y-2">
               <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-primary">
@@ -192,10 +200,19 @@ const CalendarioAcademico = () => {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+          >
             {anexosABC.map((anexo) => (
-              <a
+              <motion.a
                 key={anexo.id}
+                variants={staggerItem}
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.2 }}
                 href={anexo.url}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -223,27 +240,42 @@ const CalendarioAcademico = () => {
                   <span>Abrir en Portal ABC</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </div>
-              </a>
+              </motion.a>
             ))}
-          </div>
-        </section>
+          </motion.div>
+        </motion.section>
 
         {/* Hitos Institucionales */}
         <section className="space-y-6">
-          <div className="max-w-2xl space-y-2">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="max-w-2xl space-y-2"
+          >
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
               Organización escolar
             </p>
             <h2 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
               Etapas del Ciclo Lectivo en la Técnica N°7
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+          >
             {hitosInstitucionales.map((hito) => (
-              <article
+              <motion.article
                 key={hito.title}
-                className="flex flex-col justify-between rounded-xl border border-border bg-card p-5 sm:p-6"
+                variants={staggerItem}
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.2 }}
+                className="flex flex-col justify-between rounded-xl border border-border bg-card p-5 transition-shadow hover:shadow-md sm:p-6"
               >
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -259,9 +291,9 @@ const CalendarioAcademico = () => {
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">{hito.description}</p>
                 </div>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         </section>
 
         {/* Calendario Mensual con Buscador y Filtros */}
@@ -354,23 +386,31 @@ const CalendarioAcademico = () => {
         </section>
       </div>
 
-      {showScrollButton && (
-        <div className="fixed bottom-5 right-5 z-40">
-          <Button
-            size="icon"
-            onClick={() =>
-              window.scrollTo({
-                top: isAtBottom ? 0 : document.documentElement.scrollHeight,
-                behavior: 'smooth',
-              })
-            }
-            className="h-12 w-12 rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary-dark"
-            aria-label={isAtBottom ? 'Ir arriba' : 'Ir abajo'}
+      <AnimatePresence>
+        {showScrollButton && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.85, y: 12 }}
+            transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+            className="fixed bottom-20 right-5 z-40 sm:bottom-24 sm:right-6"
           >
-            {isAtBottom ? <ArrowUp className="h-5 w-5" /> : <ArrowDown className="h-5 w-5" />}
-          </Button>
-        </div>
-      )}
+            <Button
+              size="icon"
+              onClick={() =>
+                window.scrollTo({
+                  top: isAtBottom ? 0 : document.documentElement.scrollHeight,
+                  behavior: 'smooth',
+                })
+              }
+              className="h-11 w-11 rounded-full border border-border bg-card text-foreground shadow-md hover:border-primary hover:bg-primary hover:text-primary-foreground"
+              aria-label={isAtBottom ? 'Ir arriba' : 'Ir abajo'}
+            >
+              {isAtBottom ? <ArrowUp className="h-5 w-5" /> : <ArrowDown className="h-5 w-5" />}
+            </Button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

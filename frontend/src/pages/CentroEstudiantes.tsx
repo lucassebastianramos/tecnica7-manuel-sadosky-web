@@ -1,9 +1,11 @@
 import { ArrowUpRight, Calendar, Users, Vote, CheckCircle2, Clock } from 'lucide-react';
+import { motion } from 'framer-motion';
 import UnidosPorLaLibertad from '@/assets/UnidosPorLaLibertad.jpeg';
 import CrearMasLibertad from '@/assets/Crear+Libertad.jpeg';
 import LapizNegroFoto from '@/assets/AvanceEstudiantil.jpg';
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/PageHeader';
+import { staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
 
 interface StudentCenterItem {
   period: string;
@@ -80,11 +82,19 @@ const CentroEstudiantes = () => {
         }
       />
 
-      <div className="container mx-auto space-y-6 py-12 lg:py-16">
+      <motion.div
+        className="container mx-auto space-y-6 py-12 lg:py-16"
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+      >
         {studentCenters.map((center) => (
-          <article
+          <motion.article
             key={center.period}
-            className={`overflow-hidden rounded-xl border bg-card ${
+            variants={staggerItem}
+            whileHover={{ y: -3 }}
+            className={`overflow-hidden rounded-xl border bg-card shadow-sm transition-shadow hover:shadow-md ${
               center.isUpcoming ? 'border-amber-400/70' : 'border-border'
             }`}
           >
@@ -170,9 +180,9 @@ const CentroEstudiantes = () => {
                 )}
               </div>
             </div>
-          </article>
+          </motion.article>
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 };

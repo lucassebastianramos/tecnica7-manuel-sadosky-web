@@ -1,7 +1,9 @@
 import { useState, useMemo } from 'react';
+import { motion } from 'framer-motion';
 import { Instagram, ExternalLink, ArrowRight, Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { fadeUp, viewportOnce } from '@/lib/animations';
 import escudotec from '@/assets/escudotec.png';
 import { schoolNewsData } from '@/lib/newsData';
 
@@ -25,7 +27,13 @@ const NoticiasSection = () => {
     >
       <div className="container mx-auto">
         {/* Header + Filter bar */}
-        <div className="mb-10 flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
+        <motion.div
+          className="mb-10 flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+        >
           <div className="max-w-2xl space-y-3">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
               03 &middot; Actualidad Escolar
@@ -63,21 +71,27 @@ const NoticiasSection = () => {
               </button>
             ))}
           </div>
-        </div>
+        </motion.div>
 
-        {/* Editorial News Grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredNews.map((news) => (
-            <article
+        {/* Editorial News Grid with layout & subtle lift */}
+        <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filteredNews.map((news, index) => (
+            <motion.article
+              layout
               key={news.id}
-              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-md"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewportOnce}
+              transition={{ duration: 0.3, delay: index * 0.04 }}
+              whileHover={{ y: -4 }}
+              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
                 <img
                   src={news.image}
                   alt={news.title}
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                 />
               </div>
 
@@ -93,7 +107,7 @@ const NoticiasSection = () => {
                     </span>
                   </div>
 
-                  <h3 className="font-heading text-lg font-bold leading-snug text-foreground">
+                  <h3 className="font-heading text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
                     {news.title}
                   </h3>
 
@@ -125,12 +139,18 @@ const NoticiasSection = () => {
                   )}
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
 
         {/* Official Instagram & Full Archive Band */}
-        <div className="mt-10 rounded-xl border border-slate-800 bg-slate-950 p-6 text-white sm:p-8">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="mt-10 rounded-xl border border-slate-800 bg-slate-950 p-6 text-white sm:p-8"
+        >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-4 sm:items-center">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white p-1.5">
@@ -181,7 +201,7 @@ const NoticiasSection = () => {
               </Button>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

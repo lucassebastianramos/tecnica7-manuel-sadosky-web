@@ -1,8 +1,10 @@
 import { useState, useMemo } from 'react';
+import { motion } from 'framer-motion';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Search, BookOpen, Video, FileText, AlertCircle } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
+import { EASE_SMOOTH } from '@/lib/animations';
 
 interface ResourceItem {
   title: string;
@@ -123,10 +125,15 @@ const BibliotecaDigital = () => {
 
         {/* Results */}
         {filteredResources.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredResources.map((resource) => (
-              <article
+          <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredResources.map((resource, idx) => (
+              <motion.article
                 key={resource.title}
+                layout
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.26, delay: Math.min(idx * 0.05, 0.25), ease: EASE_SMOOTH }}
+                whileHover={{ y: -3 }}
                 className="flex flex-col justify-between rounded-xl border border-border bg-card p-6 transition-shadow hover:shadow-md"
               >
                 <div className="space-y-3">
@@ -149,9 +156,9 @@ const BibliotecaDigital = () => {
                 <div className="mt-5 border-t border-border pt-3 text-xs text-muted-foreground">
                   Disponible para consulta en biblioteca escolar y campus.
                 </div>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         ) : (
           <div className="mx-auto max-w-md space-y-3 rounded-xl border border-border bg-card p-10 text-center">
             <AlertCircle className="mx-auto h-8 w-8 text-muted-foreground" aria-hidden="true" />

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ChevronRight, Home } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { fadeUp, staggerContainer } from '@/lib/animations';
 
 export interface PageBreadcrumbItem {
   label: string;
@@ -34,10 +36,15 @@ const PageHeader = ({
       )}
     >
       <div className="container mx-auto">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <motion.div
+          className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+        >
           <div className="min-w-0 max-w-3xl space-y-4">
             {breadcrumb && breadcrumb.length > 0 && (
-              <nav aria-label="Ruta de navegación">
+              <motion.nav aria-label="Ruta de navegación" variants={fadeUp}>
                 <ol className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-muted-foreground">
                   <li>
                     <Link
@@ -63,27 +70,40 @@ const PageHeader = ({
                     </li>
                   ))}
                 </ol>
-              </nav>
+              </motion.nav>
             )}
 
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+            <motion.p
+              variants={fadeUp}
+              className="font-mono text-xs font-semibold uppercase tracking-widest text-primary"
+            >
               {badge}
-            </p>
+            </motion.p>
 
-            <h1 className="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            <motion.h1
+              variants={fadeUp}
+              className="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+            >
               {title}{' '}
               {highlight && <span className="text-primary">{highlight}</span>}
-            </h1>
+            </motion.h1>
 
             {description && (
-              <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <motion.p
+                variants={fadeUp}
+                className="text-base leading-relaxed text-muted-foreground sm:text-lg"
+              >
                 {description}
-              </p>
+              </motion.p>
             )}
           </div>
 
-          {action && <div className="shrink-0">{action}</div>}
-        </div>
+          {action && (
+            <motion.div variants={fadeUp} className="shrink-0">
+              {action}
+            </motion.div>
+          )}
+        </motion.div>
       </div>
     </section>
   );

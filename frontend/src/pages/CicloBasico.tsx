@@ -1,7 +1,9 @@
+import { motion } from 'framer-motion';
 import { Download, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/PageHeader';
+import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
 import horariosCicloBasico from '@/assets/Horarios ciclo basico (4).xlsx';
 
 const ejesCicloBasico = [
@@ -38,8 +40,14 @@ const CicloBasico = () => {
 
       <div className="container mx-auto space-y-10 py-12 lg:py-16">
         {/* Saber Hacer & Metodología */}
-        <div className="grid gap-6 lg:grid-cols-2">
-          <article className="rounded-xl border border-border bg-card p-6 sm:p-8 space-y-4">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="grid gap-6 lg:grid-cols-2"
+        >
+          <motion.article variants={staggerItem} className="rounded-xl border border-border bg-card p-6 sm:p-8 space-y-4">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
               Estructura · 7 años
             </p>
@@ -60,9 +68,9 @@ const CicloBasico = () => {
               Conforme a la normativa vigente de la Provincia de Buenos Aires, los ciclos básicos
               acercan a los estudiantes a las especialidades de la escuela desde el inicio de su formación.
             </p>
-          </article>
+          </motion.article>
 
-          <article className="rounded-xl border border-border bg-card p-6 sm:p-8 space-y-4">
+          <motion.article variants={staggerItem} className="rounded-xl border border-border bg-card p-6 sm:p-8 space-y-4">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
               Enfoque pedagógico
             </p>
@@ -77,22 +85,34 @@ const CicloBasico = () => {
               <strong className="font-semibold text-foreground">aprender con el otro</strong> constituye la clave
               motivacional, metodológica y organizacional desde donde se diseñan y desarrollan las actividades.
             </p>
-          </article>
-        </div>
+          </motion.article>
+        </motion.div>
 
         {/* Ejes clave — ledger de 3 columnas sobrio */}
-        <div className="divide-y divide-border rounded-xl border border-border bg-card md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="divide-y divide-border rounded-xl border border-border bg-card md:grid md:grid-cols-3 md:divide-x md:divide-y-0"
+        >
           {ejesCicloBasico.map((eje) => (
-            <div key={eje.num} className="space-y-2.5 p-6 sm:p-7">
+            <motion.div key={eje.num} variants={staggerItem} className="space-y-2.5 p-6 sm:p-7">
               <span className="font-mono text-xs font-semibold text-primary">{eje.num}</span>
               <h3 className="font-heading text-lg font-bold text-foreground">{eje.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{eje.description}</p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* Descarga de Horarios */}
-        <div className="rounded-xl border border-border bg-surface p-6 sm:p-8">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="rounded-xl border border-border bg-surface p-6 sm:p-8"
+        >
           <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
             <div className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -114,10 +134,16 @@ const CicloBasico = () => {
               </a>
             </Button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Continuidad Educativa */}
-        <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="rounded-xl border border-border bg-card p-6 sm:p-8"
+        >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl space-y-2">
               <h2 className="font-heading text-xl font-bold text-foreground sm:text-2xl">
@@ -142,7 +168,7 @@ const CicloBasico = () => {
               </Button>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

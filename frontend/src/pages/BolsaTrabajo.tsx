@@ -1,5 +1,7 @@
+import { motion } from 'framer-motion';
 import { Building2, Code2, Film, Handshake } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
+import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
 
 const pasantias = [
   { name: 'BACOPE S.A.', description: 'Fabricación de equipos de refrigeración.' },
@@ -48,9 +50,21 @@ const BolsaTrabajo = () => {
       />
 
       <div className="container mx-auto space-y-12 py-12 lg:py-16">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="grid grid-cols-1 gap-6 md:grid-cols-2"
+        >
           {opportunities.map((opp) => (
-            <article key={opp.title} className="rounded-xl border border-border bg-card p-6 sm:p-7 space-y-3">
+            <motion.article
+              key={opp.title}
+              variants={staggerItem}
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.2 }}
+              className="rounded-xl border border-border bg-card p-6 space-y-3 transition-shadow hover:shadow-md sm:p-7"
+            >
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <opp.icon className="h-5 w-5" aria-hidden="true" />
               </div>
@@ -58,12 +72,18 @@ const BolsaTrabajo = () => {
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {opp.description}
               </p>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
 
         {/* Empresas y organismos con pasantías */}
-        <section className="rounded-xl border border-border bg-card p-6 sm:p-8">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="rounded-xl border border-border bg-card p-6 sm:p-8"
+        >
           <div className="mb-6 space-y-1.5 border-b border-border pb-4">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
               Convenios y prácticas
@@ -81,7 +101,7 @@ const BolsaTrabajo = () => {
               </li>
             ))}
           </ul>
-        </section>
+        </motion.section>
       </div>
     </div>
   );

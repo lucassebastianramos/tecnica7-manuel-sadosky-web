@@ -1,5 +1,7 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Calendar, Coffee, Flag } from 'lucide-react';
+import { EASE_SMOOTH } from '@/lib/animations';
 
 export interface CalendarEvent {
   day: string;
@@ -47,7 +49,13 @@ const CalendarMonth: React.FC<CalendarMonthProps> = ({ month, events }) => {
   };
 
   return (
-    <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
+    <motion.section
+      layout
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25, ease: EASE_SMOOTH }}
+      className="rounded-xl border border-border bg-card p-5 sm:p-6"
+    >
       <div className="mb-4 flex items-center justify-between gap-4 border-b border-border pb-3.5">
         <h3 className="font-heading text-xl font-bold text-foreground sm:text-2xl">{month}</h3>
         <span className="font-mono text-xs text-muted-foreground">
@@ -83,7 +91,7 @@ const CalendarMonth: React.FC<CalendarMonthProps> = ({ month, events }) => {
           );
         })}
       </ul>
-    </section>
+    </motion.section>
   );
 };
 

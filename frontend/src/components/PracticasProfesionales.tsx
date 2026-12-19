@@ -1,5 +1,7 @@
 import { FC } from 'react';
+import { motion } from 'framer-motion';
 import { Building2 } from 'lucide-react';
+import { fadeUp, viewportOnce } from '@/lib/animations';
 
 interface PracticasProfesionalesProps {
   title: string;
@@ -9,7 +11,13 @@ interface PracticasProfesionalesProps {
 
 const PracticasProfesionales: FC<PracticasProfesionalesProps> = ({ title, description, items }) => {
   return (
-    <section className="rounded-xl border border-border bg-card p-5 sm:p-8">
+    <motion.section
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportOnce}
+      className="rounded-xl border border-border bg-card p-5 sm:p-8"
+    >
       <h2 className="font-heading text-xl font-bold text-foreground sm:text-2xl">{title}</h2>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
         {description}
@@ -24,7 +32,7 @@ const PracticasProfesionales: FC<PracticasProfesionalesProps> = ({ title, descri
           </li>
         ))}
       </ul>
-    </section>
+    </motion.section>
   );
 };
 

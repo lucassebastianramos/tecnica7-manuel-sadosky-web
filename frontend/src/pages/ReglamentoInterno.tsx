@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Shield, Users, BookOpen, Scale, CheckCircle2 } from 'lucide-react';
 import {
   Accordion,
@@ -6,6 +7,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import PageHeader from '@/components/PageHeader';
+import { staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
 
 const sections = [
   {
@@ -154,31 +156,38 @@ const ReglamentoInterno = () => {
       />
 
       <div className="container mx-auto py-12 lg:py-16">
-        <div className="mx-auto max-w-4xl">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="mx-auto max-w-4xl"
+        >
           <Accordion type="single" collapsible defaultValue="item-1" className="space-y-4">
             {sections.map((section) => (
-              <AccordionItem
-                key={section.value}
-                value={section.value}
-                className="overflow-hidden rounded-xl border border-border bg-card px-4 sm:px-6"
-              >
-                <AccordionTrigger className="py-5 text-left hover:no-underline">
-                  <div className="flex items-center gap-3.5 pr-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <section.icon className="h-4 w-4" aria-hidden="true" />
+              <motion.div key={section.value} variants={staggerItem}>
+                <AccordionItem
+                  value={section.value}
+                  className="overflow-hidden rounded-xl border border-border bg-card px-4 transition-colors hover:border-primary/40 sm:px-6"
+                >
+                  <AccordionTrigger className="py-5 text-left hover:no-underline">
+                    <div className="flex items-center gap-3.5 pr-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <section.icon className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                      <span className="font-heading text-base font-bold text-foreground sm:text-lg">
+                        {section.title}
+                      </span>
                     </div>
-                    <span className="font-heading text-base font-bold text-foreground sm:text-lg">
-                      {section.title}
-                    </span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="border-t border-border pb-6 pt-5">
-                  {section.content}
-                </AccordionContent>
-              </AccordionItem>
+                  </AccordionTrigger>
+                  <AccordionContent className="border-t border-border pb-6 pt-5">
+                    {section.content}
+                  </AccordionContent>
+                </AccordionItem>
+              </motion.div>
             ))}
           </Accordion>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

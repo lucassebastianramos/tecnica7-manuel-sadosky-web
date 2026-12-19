@@ -1,5 +1,7 @@
+import { motion } from 'framer-motion';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Linkedin } from 'lucide-react';
+import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
 import fotoLucas from '@/assets/fotoperfilgato.jpg';
 import fotoAbril from '@/assets/ftotoperfilAgua.webp';
 import fotoAlejo from '@/assets/fotoperfilworms.jpg';
@@ -44,7 +46,13 @@ const TestimoniosSection = () => {
   return (
     <section className="bg-surface py-16 lg:py-24" aria-labelledby="testimonios-title">
       <div className="container mx-auto">
-        <div className="mb-12 max-w-2xl space-y-3">
+        <motion.div
+          className="mb-12 max-w-2xl space-y-3"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+        >
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
             04 &middot; Comunidad y Egresados
           </p>
@@ -57,14 +65,22 @@ const TestimoniosSection = () => {
           <p className="text-base leading-relaxed text-muted-foreground">
             Esta plataforma institucional fue diseñada y programada por estudiantes y egresados de nuestra tecnicatura.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Balanced 2x2 Grid — eliminates 3+1 orphan card */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* Balanced 2x2 Grid with staggered scroll reveal */}
+        <motion.div
+          className="grid grid-cols-1 gap-6 md:grid-cols-2"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+        >
           {testimonios.map((item) => (
-            <figure
+            <motion.figure
               key={item.nombre}
-              className="flex flex-col justify-between rounded-xl border border-border bg-card p-6 sm:p-7"
+              variants={staggerItem}
+              whileHover={{ y: -3 }}
+              className="flex flex-col justify-between rounded-xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md sm:p-7"
             >
               <blockquote className="text-sm leading-relaxed text-foreground/85 sm:text-base">
                 &ldquo;{item.testimonio}&rdquo;
@@ -96,9 +112,9 @@ const TestimoniosSection = () => {
                   <Linkedin className="h-4 w-4" aria-hidden="true" />
                 </a>
               </figcaption>
-            </figure>
+            </motion.figure>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

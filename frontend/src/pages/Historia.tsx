@@ -1,7 +1,10 @@
 import { ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/PageHeader';
+import BlurText from '@/components/ui/BlurText';
+import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
 
 const hitos = [
   {
@@ -54,8 +57,26 @@ const Historia = () => {
       />
 
       <div className="container mx-auto space-y-12 py-12 lg:py-16">
+        {/* Cita animada con BlurText */}
+        <div className="border-l-4 border-primary pl-5 sm:pl-6">
+          <BlurText
+            text="Más de un siglo formando generaciones con educación técnica pública y compromiso social."
+            delay={70}
+            stepDuration={0.28}
+            animateBy="words"
+            direction="top"
+            className="font-heading text-lg font-semibold leading-relaxed text-foreground sm:text-xl"
+          />
+        </div>
+
         {/* Identidad actual */}
-        <section className="grid gap-6 rounded-xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="grid gap-6 rounded-xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-12 lg:gap-10"
+        >
           <div className="space-y-4 lg:col-span-8">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
               Quiénes somos
@@ -93,9 +114,9 @@ const Historia = () => {
               Manuel Acevedo 1864 &middot; Banfield
             </p>
           </div>
-        </section>
+        </motion.section>
 
-        {/* Cronología editorial */}
+        {/* Cronología editorial con animación escalonada */}
         <section className="space-y-6">
           <div className="space-y-2">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
@@ -106,11 +127,18 @@ const Historia = () => {
             </h2>
           </div>
 
-          <ol className="divide-y divide-border rounded-xl border border-border bg-card">
+          <motion.ol
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="divide-y divide-border rounded-xl border border-border bg-card"
+          >
             {hitos.map((hito) => (
-              <li
+              <motion.li
                 key={hito.year}
-                className="grid gap-2 p-5 sm:grid-cols-[6rem_1fr] sm:gap-6 sm:p-6"
+                variants={staggerItem}
+                className="grid gap-2 p-5 transition-colors hover:bg-surface/40 sm:grid-cols-[6rem_1fr] sm:gap-6 sm:p-6"
               >
                 <span className="font-mono text-xl font-bold text-primary sm:text-2xl">
                   {hito.year}
@@ -121,13 +149,19 @@ const Historia = () => {
                     {hito.description}
                   </p>
                 </div>
-              </li>
+              </motion.li>
             ))}
-          </ol>
+          </motion.ol>
         </section>
 
         {/* Relato histórico detallado */}
-        <section className="rounded-xl border border-border bg-card p-6 sm:p-8">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="rounded-xl border border-border bg-card p-6 sm:p-8"
+        >
           <h2 className="mb-6 font-heading text-2xl font-bold text-foreground">
             Reseña histórica
           </h2>
@@ -164,10 +198,16 @@ const Historia = () => {
               </p>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* CTA */}
-        <section className="rounded-xl border border-border bg-surface p-6 sm:p-8">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="rounded-xl border border-border bg-surface p-6 sm:p-8"
+        >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-1.5">
               <h2 className="font-heading text-xl font-bold text-foreground sm:text-2xl">
@@ -191,7 +231,7 @@ const Historia = () => {
               </Button>
             </div>
           </div>
-        </section>
+        </motion.section>
       </div>
     </div>
   );

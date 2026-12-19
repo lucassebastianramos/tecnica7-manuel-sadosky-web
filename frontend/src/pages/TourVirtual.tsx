@@ -1,4 +1,6 @@
+import { motion } from 'framer-motion';
 import PageHeader from '@/components/PageHeader';
+import { viewportOnce } from '@/lib/animations';
 
 import escuela from '@/assets/escuela.jpeg';
 import entrada from '@/assets/entrada.webp';
@@ -34,9 +36,14 @@ const TourVirtual = () => {
       <div className="container mx-auto py-12 lg:py-16">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {espacios.map((item, index) => (
-            <figure
+            <motion.figure
               key={item.title}
-              className="group overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-md"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewportOnce}
+              transition={{ duration: 0.35, delay: (index % 3) * 0.06, ease: 'easeOut' }}
+              whileHover={{ y: -4 }}
+              className="group overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
                 <img
@@ -44,7 +51,7 @@ const TourVirtual = () => {
                   alt={item.title}
                   loading={index < 3 ? 'eager' : 'lazy'}
                   decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                 />
               </div>
               <figcaption className="flex items-center justify-between gap-3 border-t border-border px-4 py-3.5">
@@ -58,7 +65,7 @@ const TourVirtual = () => {
                   {String(index + 1).padStart(2, '0')}
                 </span>
               </figcaption>
-            </figure>
+            </motion.figure>
           ))}
         </div>
       </div>

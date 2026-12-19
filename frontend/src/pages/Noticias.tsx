@@ -1,10 +1,12 @@
 import { useState, useMemo } from 'react';
+import { motion } from 'framer-motion';
 import { Instagram, Newspaper, ExternalLink, ArrowRight, Calendar, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/PageHeader';
 import escudotec from '@/assets/escudotec.png';
 import { schoolNewsData } from '@/lib/newsData';
+import { fadeUp, viewportOnce, EASE_SMOOTH } from '@/lib/animations';
 
 type CategoryFilter = 'Todas' | 'Especialidades' | 'Institucional' | 'Comunidad' | 'Innovación';
 
@@ -39,7 +41,13 @@ const Noticias = () => {
 
       <div className="container mx-auto space-y-10 py-12 lg:py-16">
         {/* Official Instagram Bar */}
-        <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="rounded-xl border border-border bg-card p-5 sm:p-6"
+        >
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <img
@@ -71,7 +79,7 @@ const Noticias = () => {
               </a>
             </Button>
           </div>
-        </section>
+        </motion.section>
 
         {/* Filter & Search */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -106,10 +114,15 @@ const Noticias = () => {
 
         {/* Grid */}
         {filteredNews.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredNews.map((news) => (
-              <article
+          <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredNews.map((news, idx) => (
+              <motion.article
                 key={news.id}
+                layout
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.28, delay: Math.min(idx * 0.05, 0.25), ease: EASE_SMOOTH }}
+                whileHover={{ y: -4 }}
                 className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-md"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
@@ -163,9 +176,9 @@ const Noticias = () => {
                     )}
                   </div>
                 </div>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         ) : (
           <div className="mx-auto max-w-md space-y-3 rounded-xl border border-border bg-card p-10 text-center">
             <Newspaper className="mx-auto h-9 w-9 text-muted-foreground" aria-hidden="true" />

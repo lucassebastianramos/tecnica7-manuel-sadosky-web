@@ -1,4 +1,6 @@
 import { FC } from 'react';
+import { motion } from 'framer-motion';
+import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
 
 interface ImageGalleryProps {
   title: string;
@@ -7,21 +9,39 @@ interface ImageGalleryProps {
 
 const ImageGallery: FC<ImageGalleryProps> = ({ title, images }) => {
   return (
-    <section className="rounded-xl border border-border bg-card p-5 sm:p-8">
+    <motion.section
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportOnce}
+      className="rounded-xl border border-border bg-card p-5 sm:p-8"
+    >
       <h2 className="mb-5 font-heading text-xl font-bold text-foreground sm:text-2xl">{title}</h2>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3"
+      >
         {images.map((image, index) => (
-          <div key={index} className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-muted">
+          <motion.div
+            key={index}
+            variants={staggerItem}
+            whileHover={{ y: -3 }}
+            transition={{ duration: 0.2 }}
+            className="group relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-muted"
+          >
             <img
               src={image}
               alt={`${title} ${index + 1}`}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
             />
-          </div>
+          </motion.div>
         ))}
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 };
 

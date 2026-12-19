@@ -10,7 +10,9 @@ import {
   ExternalLink,
   Info,
 } from 'lucide-react';
+import { motion } from 'framer-motion';
 import PageHeader from '@/components/PageHeader';
+import { fadeUp, viewportOnce } from '@/lib/animations';
 
 const PLANILLA_URL =
   'https://abc.gob.ar/secretarias/sites/default/files/2023-08/Secundaria%20-%20Planilla%20de%20inscripci%C3%B3n.pdf';
@@ -106,12 +108,15 @@ const InscripcionPage = () => {
             </div>
           </aside>
 
-          {/* Main Editorial Flow */}
+          {/* Main Editorial Flow with smooth Framer Motion reveals */}
           <div className="min-w-0 space-y-8 sm:space-y-10 lg:col-span-9">
             {/* 01 · Planilla Oficial */}
-            <section
+            <motion.section
               id="planilla"
-              className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950 p-5 text-white sm:p-8"
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950 p-5 text-white shadow-sm sm:p-8"
             >
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -138,7 +143,7 @@ const InscripcionPage = () => {
                     href={PLANILLA_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex w-full items-center justify-between gap-3 rounded-xl bg-white px-4 py-3.5 text-slate-950 shadow-sm transition-colors hover:bg-slate-100 sm:inline-flex sm:w-auto sm:px-5"
+                    className="group flex w-full items-center justify-between gap-3 rounded-xl bg-white px-4 py-3.5 text-slate-950 shadow-sm transition-all hover:bg-slate-100 sm:inline-flex sm:w-auto sm:px-5"
                   >
                     <span className="flex min-w-0 items-center gap-3">
                       <FileDown className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
@@ -153,10 +158,17 @@ const InscripcionPage = () => {
                   </a>
                 </div>
               </div>
-            </section>
+            </motion.section>
 
             {/* 02 · Documentación Requerida */}
-            <section id="documentacion" className="rounded-xl border border-border bg-card p-5 sm:p-8">
+            <motion.section
+              id="documentacion"
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+              className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-8"
+            >
               <div className="mb-6 space-y-2 border-b border-border pb-5">
                 <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
                   Paso 02 &middot; Requisitos obligatorios
@@ -182,11 +194,18 @@ const InscripcionPage = () => {
                   </li>
                 ))}
               </ol>
-            </section>
+            </motion.section>
 
             {/* 03 · Fechas y Turnos */}
-            <section id="fechas" className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="rounded-xl border border-border bg-card p-5 sm:p-7">
+            <motion.section
+              id="fechas"
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+              className="grid grid-cols-1 gap-6 md:grid-cols-2"
+            >
+              <div className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-7">
                 <div className="mb-5 space-y-1.5">
                   <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
                     Paso 03 &middot; Cronograma
@@ -225,7 +244,7 @@ const InscripcionPage = () => {
                 </dl>
               </div>
 
-              <div className="rounded-xl border border-border bg-card p-5 sm:p-7">
+              <div className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-7">
                 <div className="mb-5 space-y-1.5">
                   <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
                     Cursado técnico
@@ -257,11 +276,18 @@ const InscripcionPage = () => {
                   </div>
                 </dl>
               </div>
-            </section>
+            </motion.section>
 
             {/* 04 · Vacantes y Recomendaciones */}
-            <section id="vacantes" className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="rounded-xl border border-border bg-card p-5 sm:p-7">
+            <motion.section
+              id="vacantes"
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+              className="grid grid-cols-1 gap-6 md:grid-cols-2"
+            >
+              <div className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-7">
                 <h2 className="mb-3 flex items-center gap-2 font-heading text-xl font-bold text-foreground">
                   <Users className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                   <span>Vacantes y cupos</span>
@@ -273,7 +299,7 @@ const InscripcionPage = () => {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-border bg-card p-5 sm:p-7">
+              <div className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-7">
                 <h2 className="mb-3 flex items-center gap-2 font-heading text-xl font-bold text-foreground">
                   <Info className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                   <span>Recomendaciones</span>
@@ -293,10 +319,17 @@ const InscripcionPage = () => {
                   </li>
                 </ul>
               </div>
-            </section>
+            </motion.section>
 
             {/* 05 · Contacto Secretaría */}
-            <section id="contacto" className="rounded-xl border border-border bg-surface p-5 sm:p-8">
+            <motion.section
+              id="contacto"
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+              className="rounded-xl border border-border bg-surface p-5 sm:p-8"
+            >
               <div className="mb-5 space-y-1.5">
                 <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
                   Paso 05 &middot; Canales oficiales
@@ -350,7 +383,7 @@ const InscripcionPage = () => {
                   </a>
                 </div>
               </div>
-            </section>
+            </motion.section>
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { BookOpen, Calendar, GraduationCap, Star, Activity, FileText, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -6,6 +7,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Skeleton } from '@/components/ui/skeleton';
 import { apiFetch } from '@/lib/api';
 import PageHeader from '@/components/PageHeader';
+import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
 import type { CampusGrade } from '@/types/admin';
 
 interface CampusSummary {
@@ -68,52 +70,70 @@ const CampusVirtual = () => {
 
       <div className="container mx-auto py-12 lg:py-16">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-2">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-2"
+          >
             {campusFeatures.map((feature) => (
-              <Link
+              <motion.div
                 key={feature.title}
-                to={feature.disabled ? '#' : feature.href}
-                className={`group block ${feature.disabled ? 'cursor-not-allowed' : ''}`}
-                onClick={(e) => feature.disabled && e.preventDefault()}
+                variants={staggerItem}
+                whileHover={feature.disabled ? undefined : { y: -3 }}
+                transition={{ duration: 0.2 }}
               >
-                <Card
-                  className={`h-full border-border bg-card transition-colors ${
-                    feature.disabled ? 'opacity-60' : 'hover:border-primary/50 hover:shadow-md'
-                  }`}
+                <Link
+                  to={feature.disabled ? '#' : feature.href}
+                  className={`group block h-full ${feature.disabled ? 'cursor-not-allowed' : ''}`}
+                  onClick={(e) => feature.disabled && e.preventDefault()}
                 >
-                  <CardHeader className="flex flex-row items-start justify-between gap-4">
-                    <div className="min-w-0 space-y-1">
-                      <CardTitle className="font-heading text-lg font-bold text-foreground">
-                        {feature.title}
-                      </CardTitle>
-                      <p className="text-sm text-muted-foreground">{feature.description}</p>
-                    </div>
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <feature.icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    {!feature.disabled ? (
-                      <span className="inline-flex items-center text-sm font-semibold text-primary">
-                        <span>
-                          {feature.title === 'Cursos que dicto' || feature.title === 'Mis Cursos'
-                            ? 'Ver mis cursos'
-                            : 'Ingresar'}
+                  <Card
+                    className={`h-full border-border bg-card transition-colors ${
+                      feature.disabled ? 'opacity-60' : 'hover:border-primary/50 hover:shadow-md'
+                    }`}
+                  >
+                    <CardHeader className="flex flex-row items-start justify-between gap-4">
+                      <div className="min-w-0 space-y-1">
+                        <CardTitle className="font-heading text-lg font-bold text-foreground">
+                          {feature.title}
+                        </CardTitle>
+                        <p className="text-sm text-muted-foreground">{feature.description}</p>
+                      </div>
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <feature.icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      {!feature.disabled ? (
+                        <span className="inline-flex items-center text-sm font-semibold text-primary">
+                          <span>
+                            {feature.title === 'Cursos que dicto' || feature.title === 'Mis Cursos'
+                              ? 'Ver mis cursos'
+                              : 'Ingresar'}
+                          </span>
+                          <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                         </span>
-                        <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                      </span>
-                    ) : (
-                      <span className="inline-block rounded bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900">
-                        Próximamente
-                      </span>
-                    )}
-                  </CardContent>
-                </Card>
-              </Link>
+                      ) : (
+                        <span className="inline-block rounded bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900">
+                          Próximamente
+                        </span>
+                      )}
+                    </CardContent>
+                  </Card>
+                </Link>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
 
-          <div className="space-y-6">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="space-y-6"
+          >
             <Card className="border-border bg-card">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 font-heading text-lg text-foreground">
@@ -161,7 +181,7 @@ const CampusVirtual = () => {
                 </CardContent>
               </Card>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>
