@@ -138,7 +138,7 @@ const VocationalTest = ({ open, onOpenChange }) => {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[600px] bg-white text-gray-900 border border-gray-200 shadow-2xl">
+      <DialogContent className="w-[calc(100vw-2rem)] max-w-[600px] rounded-xl border border-border bg-card text-foreground shadow-xl">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold text-center text-foreground">Test Vocacional</DialogTitle>
           <DialogDescription className="text-center text-muted-foreground">

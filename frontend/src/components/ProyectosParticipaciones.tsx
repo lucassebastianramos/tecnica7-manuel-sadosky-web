@@ -1,6 +1,5 @@
 import { FC } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Rocket } from 'lucide-react';
+import { Award } from 'lucide-react';
 
 interface ProyectosParticipacionesProps {
   title: string;
@@ -10,22 +9,20 @@ interface ProyectosParticipacionesProps {
 
 const ProyectosParticipaciones: FC<ProyectosParticipacionesProps> = ({ title, description, items }) => {
   return (
-    <Card className="card-elegant p-8 mb-16">
-      <CardHeader>
-        <CardTitle className="font-heading text-2xl text-foreground">{title}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p className="text-muted-foreground mb-6">{description}</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {items.map((item, index) => (
-            <div key={index} className="flex items-start">
-              <Rocket className="h-6 w-6 text-primary mr-4 mt-1 flex-shrink-0" />
-              <span className="text-muted-foreground">{item}</span>
-            </div>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
+    <section className="rounded-xl border border-border bg-card p-5 sm:p-8">
+      <h2 className="font-heading text-xl font-bold text-foreground sm:text-2xl">{title}</h2>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+        {description}
+      </p>
+      <div className="mt-6 grid grid-cols-1 gap-4 border-t border-border pt-6 md:grid-cols-2">
+        {items.map((item, index) => (
+          <div key={index} className="flex items-start gap-3 rounded-lg bg-surface p-3.5">
+            <Award className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <span className="min-w-0 text-sm leading-relaxed text-foreground/85">{item}</span>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 };
 

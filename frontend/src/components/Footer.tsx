@@ -1,171 +1,170 @@
-import { 
-  Mail, 
-  MapPin, 
-  Facebook, 
-  Instagram, 
-  Youtube,
-  ExternalLink,
-  Heart
-} from 'lucide-react';
+import { Mail, MapPin, Facebook, Instagram, Youtube, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import logo from '../assets/escudotec.png';
 
 const Footer = () => {
   const especialidades = [
-    { name: "Técnico en Programación", href: "/programacion" },
-    { name: "Técnico en Multimedios", href: "/multimedios" }
+    { name: 'Ciclo Básico Técnico', href: '/ciclo-basico' },
+    { name: 'Técnico en Programación', href: '/programacion' },
+    { name: 'Técnico en Multimedios', href: '/multimedios' },
+    { name: 'Inscripciones', href: '/inscripcion' },
   ];
 
   const linksUtiles = [
-    { name: "Noticias y Novedades", href: "/noticias" },
-    { name: "Campus Virtual", href: "/campus-virtual" },
-    { name: "Biblioteca Digital", href: "/biblioteca-digital" },
-    { name: "Sistema de Gestión", href: "/sistema-gestion" },
-    { name: "Bolsa de Trabajo", href: "/bolsa-trabajo" },
-    { name: "Calendario Académico", href: "/calendario-academico" },
-    { name: "Reglamento Interno", href: "/reglamento-interno" }
+    { name: 'Noticias y Novedades', href: '/noticias' },
+    { name: 'Calendario Escolar ABC', href: '/calendario-academico' },
+    { name: 'Centro de Estudiantes', href: '/centro-estudiantes' },
+    { name: 'Radio Escolar', href: '/radio' },
+    { name: 'Bolsa de Trabajo y Pasantías', href: '/bolsa-trabajo' },
+    { name: 'Reglamento Interno (AIC)', href: '/reglamento-interno' },
+    { name: 'Campus Virtual', href: '/campus-virtual' },
+    { name: 'Biblioteca Digital', href: '/biblioteca-digital' },
   ];
 
   const redesSociales = [
-    { icon: Facebook, name: "Facebook", href: "https://www.facebook.com/tecnica7.banfield.3", color: "hover:text-blue-500" },
-    { icon: Instagram, name: "Instagram", href: "https://www.instagram.com/tecnica7ldz/", color: "hover:text-pink-500" },
-    { icon: Youtube, name: "YouTube", href: "https://www.youtube.com/@Tecnica7Banfield", color: "hover:text-red-500" }
+    { icon: Instagram, name: 'Instagram (@tecnica7ldz)', href: 'https://www.instagram.com/tecnica7ldz/' },
+    { icon: Facebook, name: 'Facebook', href: 'https://www.facebook.com/tecnica7.banfield.3' },
+    { icon: Youtube, name: 'YouTube', href: 'https://www.youtube.com/@Tecnica7Banfield' },
   ];
 
   return (
-    <footer className="bg-gradient-to-b from-blue-700 via-blue-900 to-gray-900 text-white">
-      {/* Main Footer Content */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* School Info */}
-          <div className="space-y-6">
-            <div className="space-y-3">
-              <div className="flex items-center space-x-3">
-                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
-                  <img src={logo} alt="Logo E.E.S.T. N°7" className="w-10 h-10" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-xl">E.E.S.T. N°7</h3>
-                  <p className="text-primary-foreground/80">Banfield</p>
-                </div>
+    <footer className="border-t border-slate-800 bg-slate-950 text-slate-200">
+      <div className="container mx-auto py-14 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* School Identity */}
+          <div className="space-y-6 lg:col-span-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white p-1.5">
+                <img src={logo} alt="Escudo E.E.S.T. N°7" className="h-full w-full object-contain" />
               </div>
-              <p className="text-primary-foreground/90 leading-relaxed">
-                Formando técnicos especializados desde 1911. Comprometidos con la
-                excelencia educativa y la inserción laboral exitosa de nuestros egresados.
-              </p>
+              <div>
+                <h3 className="font-heading text-lg font-bold text-white leading-tight">
+                  E.E.S.T. N°7 &ldquo;Manuel Sadosky&rdquo;
+                </h3>
+                <p className="font-mono text-xs text-slate-400">Banfield &middot; Lomas de Zamora &middot; Est. 1911</p>
+              </div>
             </div>
 
-            {/* Social Media */}
-            <div className="space-y-3">
-              <h4 className="font-heading font-semibold">Seguinos en:</h4>
-              <div className="flex space-x-3">
-                {redesSociales.map((red, index) => (
-                  <a
-                    key={index}
-                    href={red.href}
-                    className={`w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center ${red.color} transition-all duration-300 hover:bg-white/20 hover:scale-110`}
-                    aria-label={red.name}
-                  >
-                    <red.icon className="h-5 w-5" />
-                  </a>
-                ))}
-              </div>
+            <p className="max-w-sm text-sm leading-relaxed text-slate-400">
+              Escuela de Educación Secundaria Técnica pública y gratuita de la Provincia de Buenos Aires.
+              Formación técnica de 7 años orientada al desarrollo de software y la producción multimedial.
+            </p>
+
+            <div className="flex items-center gap-2.5">
+              {redesSociales.map((red) => (
+                <a
+                  key={red.name}
+                  href={red.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-300 transition-colors hover:border-slate-600 hover:bg-slate-800 hover:text-white"
+                  aria-label={red.name}
+                >
+                  <red.icon className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Especialidades */}
-          <div className="space-y-6">
-            <h4 className="font-heading font-bold text-lg">Especialidades</h4>
-            <ul className="space-y-3">
-              {especialidades.map((especialidad, index) => (
-                <li key={index}>
+          <div className="space-y-4 lg:col-span-2">
+            <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Propuesta
+            </h4>
+            <ul className="space-y-2.5 text-sm">
+              {especialidades.map((item) => (
+                <li key={item.href}>
                   <Link
-                    to={especialidad.href}
-                    className="text-primary-foreground/80 hover:text-white transition-colors duration-300 flex items-center group"
+                    to={item.href}
+                    className="text-slate-300 transition-colors hover:text-white"
                   >
-                    <span className="w-2 h-2 bg-accent rounded-full mr-3 group-hover:scale-125 transition-transform duration-300"></span>
-                    {especialidad.name}
+                    {item.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Links Útiles */}
-          <div className="space-y-6">
-            <h4 className="font-heading font-bold text-lg">Enlaces Útiles</h4>
-            <ul className="space-y-3">
-              {linksUtiles.map((link, index) => (
-                <li key={index}>
+          {/* Enlaces Útiles */}
+          <div className="space-y-4 lg:col-span-3">
+            <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Institucional
+            </h4>
+            <ul className="grid grid-cols-1 gap-2.5 text-sm">
+              {linksUtiles.map((link) => (
+                <li key={link.href}>
                   <Link
                     to={link.href}
-                    className="text-primary-foreground/80 hover:text-white transition-colors duration-300 flex items-center group"
+                    className="group inline-flex items-center gap-1.5 text-slate-300 transition-colors hover:text-white"
                   >
-                    {link.name}
-                    <ExternalLink className="h-3 w-3 ml-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <span>{link.name}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div className="space-y-6">
-            <h4 className="font-heading font-bold text-lg">Contacto</h4>
-            <div className="space-y-4">
-              <div className="flex items-start space-x-3">
-                <MapPin className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                <div className="text-primary-foreground/90">
-                  <p>Manuel Acevedo 1864, Banfield</p>
-                  <p>Provincia de Buenos Aires</p>
-                  <p className="text-sm text-primary-foreground/70 mt-1">
-                    a 4 cuadras de la estación
-                  </p>
+          {/* Contacto */}
+          <div className="space-y-4 lg:col-span-3">
+            <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Secretaría y Contacto
+            </h4>
+            <div className="space-y-3.5 text-sm text-slate-300">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                <div>
+                  <p className="font-medium text-white">Manuel Acevedo 1864, Banfield</p>
+                  <p className="text-xs text-slate-400">Provincia de Buenos Aires (a 4 cuadras de la estación)</p>
                 </div>
               </div>
 
-              <div className="flex items-start space-x-3">
-                <Mail className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                <div className="text-primary-foreground/90 text-sm space-y-0.5">
-                  <p>tecnica7lomasdezamora@abc.gob.ar</p>
-                  <p>eet7lz@yahoo.com.ar</p>
+              <div className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                <div className="min-w-0 space-y-1 text-xs">
+                  <a
+                    href="mailto:tecnica7lomasdezamora@abc.gob.ar"
+                    className="block break-all text-slate-300 transition-colors hover:text-white sm:break-normal"
+                  >
+                    tecnica7lomasdezamora@abc.gob.ar
+                  </a>
+                  <a
+                    href="mailto:eet7lz@yahoo.com.ar"
+                    className="block break-all text-slate-300 transition-colors hover:text-white sm:break-normal"
+                  >
+                    eet7lz@yahoo.com.ar
+                  </a>
                 </div>
               </div>
             </div>
 
-            {/* Office Hours */}
-            <div className="bg-white/5 rounded-lg p-4 space-y-2">
-              <h5 className="font-semibold text-accent">Horarios de Atención</h5>
-              <div className="text-sm text-primary-foreground/80 space-y-1">
-                <p>Lunes a Viernes: 07:30 a 18:00</p>
-                <p>Sábados y Domingos: Cerrado</p>
-              </div>
+            <div className="rounded-lg border border-slate-800 bg-slate-900/80 p-3.5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                Horarios de Secretaría
+              </p>
+              <p className="mt-1 text-xs text-slate-200">Lunes a Viernes &middot; 07:30 a 18:00 hs</p>
+              <p className="text-xs text-slate-500">Sábados y Domingos: Cerrado</p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-white/10">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6 text-sm text-primary-foreground/70">
-              <p>© {new Date().getFullYear()} E.E.S.T. N°7 &ldquo;Manuel Sadosky&rdquo; — Banfield. Todos los derechos reservados.</p>
-              <div className="flex space-x-4">
-                <Link to="/politica-de-privacidad" className="hover:text-white transition-colors duration-300">
-                  Política de Privacidad
-                </Link>
-                <Link to="/terminos-de-uso" className="hover:text-white transition-colors duration-300">
-                  Términos de Uso
-                </Link>
-              </div>
-            </div>
-            
-            <div className="flex items-center space-x-2 text-sm text-primary-foreground/70">
-              <span>Hecho con</span>
-              <Heart className="h-4 w-4 text-accent fill-current" />
-              <span>para la educación técnica</span>
-            </div>
+      {/* Bottom Legal Bar */}
+      <div className="border-t border-slate-900">
+        <div className="container mx-auto flex flex-col items-center justify-between gap-4 py-6 pb-20 text-xs text-slate-400 md:flex-row md:pb-6 lg:pr-20">
+          <p className="text-center md:text-left">
+            &copy; {new Date().getFullYear()} E.E.S.T. N°7 &ldquo;Manuel Sadosky&rdquo; &mdash; Banfield, Provincia de Buenos Aires.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link to="/politica-de-privacidad" className="transition-colors hover:text-white">
+              Política de Privacidad
+            </Link>
+            <Link to="/terminos-de-uso" className="transition-colors hover:text-white">
+              Términos de Uso
+            </Link>
+            <Link to="/sistema-gestion" className="transition-colors hover:text-white">
+              Sistema de Gestión
+            </Link>
           </div>
         </div>
       </div>

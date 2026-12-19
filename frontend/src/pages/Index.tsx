@@ -8,13 +8,11 @@ import Chatbot from '@/components/Chatbot';
 const Index = () => {
   return (
     <div className="min-h-screen">
-      <main>
-        <HeroSection />
-        <CarrerasSection />
-        <FeaturesSection />
-        <NoticiasSection />
-        <TestimoniosSection />
-      </main>
+      <HeroSection />
+      <CarrerasSection />
+      <FeaturesSection />
+      <NoticiasSection />
+      <TestimoniosSection />
       <Chatbot />
     </div>
   );

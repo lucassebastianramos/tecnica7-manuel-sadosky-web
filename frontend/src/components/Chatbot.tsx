@@ -16,37 +16,20 @@ const Chatbot = () => {
   const [inputValue, setInputValue] = useState('');
   const [sessionId, setSessionId] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
 
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    // Generate a unique session ID when the component mounts
     setSessionId(`session_${Date.now()}_${Math.random().toString(36).substring(2)}`);
-    // Add a welcome message from the bot
     setMessages([
-      { role: 'model', text: '¡Hola! Soy tu asistente virtual. ¿En qué puedo ayudarte hoy?' }
+      {
+        role: 'model',
+        text: '¡Hola! Soy el asistente de la E.E.S.T. N°7 "Manuel Sadosky". ¿En qué puedo orientarte?',
+      },
     ]);
   }, []);
 
   useEffect(() => {
-    // Scroll to the bottom of the chat container when new messages are added
     if (chatContainerRef.current) {
       chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
     }
@@ -69,20 +52,16 @@ const Chatbot = () => {
         },
         body: JSON.stringify({
           prompt: inputValue,
-          // We pass the history *before* adding the new user message
-          // because the session on the backend will be updated with the prompt.
           history: (() => {
-            // Filtra todos los mensajes hasta el primer mensaje de usuario
             const mapped = messages.map((msg) => ({
               role: msg.role,
               parts: [{ text: msg.text }],
             }));
-            const firstUserIdx = mapped.findIndex(m => m.role === 'user');
-            if (firstUserIdx === -1) return []; // No hay mensajes de usuario
-            // Solo envía el historial desde el primer mensaje de usuario en adelante
+            const firstUserIdx = mapped.findIndex((m) => m.role === 'user');
+            if (firstUserIdx === -1) return [];
             return mapped.slice(firstUserIdx);
           })(),
-          sessionId: sessionId,
+          sessionId,
         }),
       });
 
@@ -91,46 +70,54 @@ const Chatbot = () => {
       }
 
       const data = await response.json();
-      const botMessage: ChatMessage = { role: 'model', text: data.response };
-      setMessages((prev) => [...prev, botMessage]);
+      setMessages((prev) => [...prev, { role: 'model', text: data.response }]);
     } catch (error) {
       console.error('Error sending message:', error);
       const lower = userMessage.text.toLowerCase();
-      let fallbackText = 'Soy el asistente virtual de la E.E.S.T. N°7 "Manuel Sadosky" de Banfield. ¿En qué puedo orientarte?';
+      let fallbackText =
+        'Soy el asistente virtual de la E.E.S.T. N°7 "Manuel Sadosky" de Banfield. ¿En qué puedo orientarte?';
       if (lower.includes('inscrip')) {
-        fallbackText = 'Las inscripciones se encuentran abiertas para el próximo ciclo lectivo. Podés descargar la planilla oficial de la DGCyE en la sección "Inscripciones" de nuestra web y presentarla en la Secretaría (Manuel Acevedo 1864, Banfield).';
+        fallbackText =
+          'Las inscripciones corresponden al próximo ciclo lectivo. Podés descargar la planilla oficial de la DGCyE en la sección "Inscripciones" de nuestra web y presentarla en la Secretaría (Manuel Acevedo 1864, Banfield).';
       } else if (lower.includes('carrera') || lower.includes('orientaci') || lower.includes('especialidad')) {
-        fallbackText = 'La E.E.S.T. N°7 ofrece dos especialidades técnicas de nivel superior: Técnico en Programación y Técnico en Multimedios (ambas de 4 años), precedidas por los 3 años de Ciclo Básico común.';
-      } else if (lower.includes('contacto') || lower.includes('donde') || lower.includes('direcci') || lower.includes('ubicaci') || lower.includes('mail') || lower.includes('correo')) {
-        fallbackText = 'Estamos ubicados en Manuel Acevedo 1864, Banfield, Provincia de Buenos Aires (a 4 cuadras de la estación). Podés contactarnos a los correos oficiales: tecnica7lomasdezamora@abc.gob.ar / eet7lz@yahoo.com.ar. Horario de atención: lunes a viernes de 07:30 a 18:00 hs.';
+        fallbackText =
+          'La E.E.S.T. N°7 ofrece dos especialidades técnicas de Ciclo Superior: Técnico en Programación y Técnico en Multimedios (ambas de 4 años), precedidas por los 3 años de Ciclo Básico común.';
+      } else if (
+        lower.includes('contacto') ||
+        lower.includes('donde') ||
+        lower.includes('direcci') ||
+        lower.includes('ubicaci') ||
+        lower.includes('mail') ||
+        lower.includes('correo')
+      ) {
+        fallbackText =
+          'Estamos ubicados en Manuel Acevedo 1864, Banfield, Provincia de Buenos Aires (a 4 cuadras de la estación). Correos oficiales: tecnica7lomasdezamora@abc.gob.ar / eet7lz@yahoo.com.ar. Horario: lunes a viernes de 07:30 a 18:00 hs.';
       } else if (lower.includes('telefono') || lower.includes('celular') || lower.includes('whatsapp')) {
-        fallbackText = 'Actualmente la escuela no cuenta con líneas telefónicas activas. La comunicación oficial se realiza por correo electrónico (tecnica7lomasdezamora@abc.gob.ar / eet7lz@yahoo.com.ar) o personalmente en la Secretaría (Manuel Acevedo 1864, Banfield).';
+        fallbackText =
+          'Actualmente la escuela no cuenta con líneas telefónicas activas. La comunicación oficial se realiza por correo electrónico (tecnica7lomasdezamora@abc.gob.ar / eet7lz@yahoo.com.ar) o personalmente en Secretaría (Manuel Acevedo 1864, Banfield).';
       } else if (lower.includes('horario')) {
-        fallbackText = 'Los horarios generales son: Turno Mañana de 07:30 a 12:00 hs y Turno Tarde de 13:00 a 17:30 hs, con contraturnos de talleres y laboratorios según la división.';
+        fallbackText =
+          'Los horarios generales son: Turno Mañana de 07:30 a 12:00 hs y Turno Tarde de 13:00 a 17:30 hs, con contraturnos de talleres y laboratorios según la división.';
       } else if (lower.includes('historia')) {
-        fallbackText = 'Fundada en 1911, la E.E.S.T. N°7 cuenta con más de un siglo de trayectoria técnica en la región sur del Gran Buenos Aires, llevando con orgullo el nombre del ilustre científico argentino Dr. Manuel Sadosky.';
+        fallbackText =
+          'Fundada en 1911, la E.E.S.T. N°7 cuenta con más de un siglo de trayectoria en Banfield, llevando con orgullo el nombre del científico argentino Dr. Manuel Sadosky.';
       } else if (lower.includes('instagram') || lower.includes('redes') || lower.includes('red social')) {
-        fallbackText = 'Nuestro Instagram oficial es @tecnica7ldz (https://www.instagram.com/tecnica7ldz/). ¡Seguinos para enterarte de todas las novedades y eventos!';
+        fallbackText =
+          'Nuestro Instagram oficial es @tecnica7ldz (https://www.instagram.com/tecnica7ldz/).';
       } else if (lower.includes('web') || lower.includes('sitio') || lower.includes('pagina')) {
         fallbackText = 'El sitio web oficial de la institución es https://tecnica7ldz.edu.ar.';
       }
-      const errorMessage: ChatMessage = {
-        role: 'model',
-        text: fallbackText,
-      };
-      setMessages((prev) => [...prev, errorMessage]);
+      setMessages((prev) => [...prev, { role: 'model', text: fallbackText }]);
     } finally {
       setIsLoading(false);
     }
   };
 
-  // Sugerencias de preguntas
   const suggestions = [
-    "¿Cuándo abren las inscripciones?",
-    "¿Qué carreras hay?",
-    "¿Cómo contacto a la escuela?",
-    "¿Cuál es la historia de la escuela?",
-    "¿Cuáles son los horarios de clases?"
+    '¿Cuándo abren las inscripciones?',
+    '¿Qué carreras hay?',
+    '¿Cómo contacto a la escuela?',
+    '¿Cuáles son los horarios?',
   ];
 
   return (
@@ -138,32 +125,43 @@ const Chatbot = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.9 }}
+            initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 50, scale: 0.9 }}
-            transition={{ duration: 0.3 }}
-            className="fixed bottom-24 right-5 w-80 h-[450px] z-50"
+            exit={{ opacity: 0, y: 16, scale: 0.98 }}
+            transition={{ duration: 0.2 }}
+            className="fixed bottom-20 right-4 z-50 h-[min(460px,calc(100dvh-7rem))] w-[calc(100vw-2rem)] max-w-[360px] sm:bottom-24 sm:right-6"
           >
-            <Card className="h-full flex flex-col shadow-lg bg-white">
-              <CardHeader className="flex flex-row items-center justify-between p-4 border-b">
-                <div className="flex items-center space-x-2">
-                  <Bot className="h-6 w-6 text-primary" />
-                  <CardTitle className="text-lg font-semibold">Asistente Virtual</CardTitle>
+            <Card className="flex h-full flex-col border-border bg-white shadow-xl">
+              <CardHeader className="flex flex-row items-center justify-between border-b border-border bg-slate-950 px-4 py-3 text-white rounded-t-lg">
+                <div className="flex items-center gap-2.5">
+                  <Bot className="h-5 w-5 text-slate-200" aria-hidden="true" />
+                  <div>
+                    <CardTitle className="font-heading text-sm font-semibold text-white">
+                      Asistente Institucional
+                    </CardTitle>
+                    <p className="text-[11px] text-slate-400">E.E.S.T. N°7 &middot; Consultas rápidas</p>
+                  </div>
                 </div>
-                <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
-                  <X className="h-5 w-5" />
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setIsOpen(false)}
+                  className="h-8 w-8 text-slate-300 hover:bg-white/10 hover:text-white"
+                  aria-label="Cerrar asistente"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </CardHeader>
-              <CardContent className="flex-grow p-4 overflow-y-auto" ref={chatContainerRef}>
-                <div className="space-y-4">
-                  {/* Sugerencias de preguntas */}
+
+              <CardContent className="flex-1 overflow-y-auto p-4" ref={chatContainerRef}>
+                <div className="space-y-3.5">
                   {messages.length === 1 && (
-                    <div className="mb-4 flex flex-wrap gap-2 justify-center">
-                      {suggestions.map((s, i) => (
+                    <div className="flex flex-wrap gap-1.5 pb-1">
+                      {suggestions.map((s) => (
                         <button
-                          key={i}
+                          key={s}
                           type="button"
-                          className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs hover:bg-primary/20 transition"
+                          className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-left text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                           onClick={() => setInputValue(s)}
                         >
                           {s}
@@ -172,36 +170,62 @@ const Chatbot = () => {
                     </div>
                   )}
                   {messages.map((msg, index) => (
-                    <div key={index} className={`flex items-start gap-3 ${msg.role === 'user' ? 'justify-end' : ''}`}>
-                      {msg.role === 'model' && <Bot className="h-6 w-6 text-primary flex-shrink-0" />}
-                      <div className={`rounded-lg px-3 py-2 max-w-[80%] ${msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
-                        <p className="text-sm">{msg.text}</p>
+                    <div
+                      key={index}
+                      className={`flex items-start gap-2.5 ${msg.role === 'user' ? 'justify-end' : ''}`}
+                    >
+                      {msg.role === 'model' && (
+                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                          <Bot className="h-4 w-4" aria-hidden="true" />
+                        </div>
+                      )}
+                      <div
+                        className={`max-w-[82%] break-words rounded-lg px-3 py-2 text-sm leading-relaxed ${
+                          msg.role === 'user'
+                            ? 'bg-primary text-primary-foreground'
+                            : 'border border-border bg-surface text-foreground'
+                        }`}
+                      >
+                        <p>{msg.text}</p>
                       </div>
-                      {msg.role === 'user' && <User className="h-6 w-6 text-muted-foreground flex-shrink-0" />}
+                      {msg.role === 'user' && (
+                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">
+                          <User className="h-4 w-4" aria-hidden="true" />
+                        </div>
+                      )}
                     </div>
                   ))}
                   {isLoading && (
-                    <div className="flex items-start gap-3">
-                      <Bot className="h-6 w-6 text-primary flex-shrink-0" />
-                      <div className="rounded-lg px-3 py-2 bg-muted">
-                        <p className="text-sm">...</p>
+                    <div className="flex items-start gap-2.5">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <Bot className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                      <div className="rounded-lg border border-border bg-surface px-3 py-2 text-sm text-muted-foreground">
+                        Escribiendo…
                       </div>
                     </div>
                   )}
                 </div>
               </CardContent>
-              <CardFooter className="p-4 border-t">
-                <form onSubmit={handleSendMessage} className="flex w-full items-center space-x-2">
+
+              <CardFooter className="border-t border-border p-3">
+                <form onSubmit={handleSendMessage} className="flex w-full items-center gap-2">
                   <Input
                     type="text"
-                    placeholder="Escribe un mensaje..."
+                    placeholder="Escribí tu consulta..."
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
-                    className="flex-grow"
+                    className="flex-1 bg-background text-sm"
                     disabled={isLoading}
                   />
-                  <Button type="submit" size="icon" disabled={isLoading}>
-                    <Send className="h-5 w-5 " />
+                  <Button
+                    type="submit"
+                    size="icon"
+                    disabled={isLoading}
+                    className="shrink-0 bg-primary text-primary-foreground hover:bg-primary-dark"
+                    aria-label="Enviar mensaje"
+                  >
+                    <Send className="h-4 w-4" aria-hidden="true" />
                   </Button>
                 </form>
               </CardFooter>
@@ -209,19 +233,21 @@ const Chatbot = () => {
           </motion.div>
         )}
       </AnimatePresence>
-      <motion.div
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        className="fixed bottom-5 right-5 z-50 "
-      >
+
+      <div className="fixed bottom-4 right-4 z-50 sm:bottom-6 sm:right-6">
         <Button
-          size="lg"
-          className="rounded-full h-16 w-16 shadow-lg"
-          onClick={() => setIsOpen(!isOpen)}
+          size="icon"
+          className="h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 hover:bg-primary-dark"
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-label={isOpen ? 'Cerrar asistente virtual' : 'Abrir asistente virtual'}
         >
-          {isOpen ? <X className="h-8 w-8 text-white" /> : <MessageSquare className={`h-8 w-8 ${isScrolled ? 'text-black' : 'text-white'}`} />}
+          {isOpen ? (
+            <X className="h-6 w-6 text-white" aria-hidden="true" />
+          ) : (
+            <MessageSquare className="h-6 w-6 text-white" aria-hidden="true" />
+          )}
         </Button>
-      </motion.div>
+      </div>
     </>
   );
 };

@@ -10,8 +10,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+} from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
 import logo from '../assets/logo.png';
@@ -48,8 +48,8 @@ const Header = () => {
   const UserNav = () => {
     if (!isAuthenticated || !user) {
       return (
-        <Button asChild>
-          <Link to="/login">Login</Link>
+        <Button asChild variant="outline" size="sm" className="border-border font-medium text-foreground hover:bg-secondary">
+          <Link to="/login">Ingresar</Link>
         </Button>
       );
     }
@@ -57,9 +57,11 @@ const Header = () => {
     return (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="relative h-10 w-10 rounded-full" aria-label="Menú de usuario">
-            <Avatar className="h-10 w-10">
-              <AvatarFallback>{user.email.charAt(0).toUpperCase()}</AvatarFallback>
+          <Button variant="ghost" className="relative h-9 w-9 rounded-full" aria-label="Menú de usuario">
+            <Avatar className="h-9 w-9 border border-border">
+              <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+                {user.email.charAt(0).toUpperCase()}
+              </AvatarFallback>
             </Avatar>
           </Button>
         </DropdownMenuTrigger>
@@ -67,16 +69,14 @@ const Header = () => {
           <DropdownMenuLabel className="font-normal">
             <div className="flex flex-col space-y-1">
               <p className="text-sm font-medium leading-none capitalize">{user.role}</p>
-              <p className="text-xs leading-none text-muted-foreground">
-                {user.email}
-              </p>
+              <p className="truncate text-xs leading-none text-muted-foreground">{user.email}</p>
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
             <Link to="/dashboard" className="flex items-center">
               <LayoutDashboard className="mr-2 h-4 w-4" />
-              <span>Dashboard</span>
+              <span>Panel</span>
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem onClick={logout}>
@@ -89,84 +89,103 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-gray-100 to-white backdrop-blur-sm border-b border-border">
-      {/* Top contact bar */}
-      <div className="bg-primary text-primary-foreground py-1 text-xs">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-          <div className="flex items-center space-x-4">
-            <div className="flex items-center space-x-1">
-              <Mail className="h-3 w-3" aria-hidden="true" />
-              <span>tecnica7lomasdezamora@abc.gob.ar</span>
-            </div>
-            <div className="hidden sm:flex items-center space-x-1">
-              <Mail className="h-3 w-3" aria-hidden="true" />
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-white/95 backdrop-blur-md">
+      {/* Top institutional utility bar */}
+      <div className="bg-slate-950 text-slate-200">
+        <div className="container mx-auto flex items-center justify-between gap-4 py-1.5 text-[11px] sm:text-xs">
+          <div className="flex min-w-0 items-center gap-4">
+            <a
+              href="mailto:tecnica7lomasdezamora@abc.gob.ar"
+              className="flex min-w-0 items-center gap-1.5 transition-colors hover:text-white"
+            >
+              <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+              <span className="truncate">tecnica7lomasdezamora@abc.gob.ar</span>
+            </a>
+            <a
+              href="mailto:eet7lz@yahoo.com.ar"
+              className="hidden items-center gap-1.5 transition-colors hover:text-white sm:flex"
+            >
+              <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
               <span>eet7lz@yahoo.com.ar</span>
-            </div>
+            </a>
           </div>
-          <div className="hidden md:flex items-center space-x-1">
-            <MapPin className="h-3 w-3" aria-hidden="true" />
+          <div className="hidden items-center gap-1.5 text-slate-300 lg:flex shrink-0">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
             <span>Manuel Acevedo 1864, Banfield (a 4 cuadras de la estación)</span>
           </div>
         </div>
       </div>
 
       {/* Main navigation */}
-      <nav className="container mx-auto px-4 sm:px-6 lg:px-8 py-4" aria-label="Navegación principal">
-        <div className="flex items-center justify-between">
-          {/* Logo and title */}
-          <Link to="/" className="flex items-center space-x-3">
-            <img src={logo} alt="Logo de la E.E.S.T. N°7" className="h-12 w-12" />
-            <div>
-              <h1 className="font-heading font-bold text-base sm:text-lg text-foreground leading-tight">
+      <nav className="container mx-auto py-3" aria-label="Navegación principal">
+        <div className="flex items-center justify-between gap-4">
+          {/* Brand */}
+          <Link to="/" className="flex min-w-0 items-center gap-2.5 shrink-0">
+            <img src={logo} alt="Escudo de la E.E.S.T. N°7" className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 object-contain" />
+            <div className="min-w-0">
+              <span className="block font-heading text-sm font-bold leading-tight text-foreground sm:text-base">
                 E.E.S.T. N°7
-              </h1>
-              <p className="text-xs sm:text-sm text-primary font-semibold">
-                &ldquo;Manuel Sadosky&rdquo; &bull; Banfield
-              </p>
+              </span>
+              <span className="block truncate text-[11px] font-semibold text-primary sm:text-xs">
+                &ldquo;Manuel Sadosky&rdquo; &middot; Banfield
+              </span>
             </div>
           </Link>
 
-          {/* Desktop navigation */}
-          <div className="hidden md:flex items-center space-x-4">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.name}
-                to={link.href}
-                end={link.href === '/'}
-                className={({ isActive }) =>
-                  cn(
-                    'link-animated font-medium transition-colors hover:text-primary',
-                    isActive ? 'text-primary' : 'text-foreground'
-                  )
-                }
+          {/* Desktop navigation (xl+ prevents crowding & horizontal overflow on tablets/laptops) */}
+          <div className="hidden xl:flex items-center gap-5">
+            <div className="flex items-center gap-4 2xl:gap-5">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.name}
+                  to={link.href}
+                  end={link.href === '/'}
+                  className={({ isActive }) =>
+                    cn(
+                      'link-animated whitespace-nowrap text-[13px] font-medium transition-colors hover:text-primary',
+                      isActive ? 'font-semibold text-primary' : 'text-foreground/85'
+                    )
+                  }
+                >
+                  {link.name}
+                </NavLink>
+              ))}
+            </div>
+            <div className="flex items-center gap-2.5 pl-2 border-l border-border">
+              <Button
+                asChild
+                size="sm"
+                className="bg-primary font-semibold text-primary-foreground hover:bg-primary-dark"
               >
-                {link.name}
-              </NavLink>
-            ))}
+                <Link to="/inscripcion">Inscripciones</Link>
+              </Button>
+              <UserNav />
+            </div>
+          </div>
+
+          {/* Mobile & Tablet menu button */}
+          <div className="flex items-center gap-2 xl:hidden">
             <Button
               asChild
-              variant="default"
-              className="bg-gradient-primary hover:opacity-90 btn-glow font-semibold text-white shadow-sm"
+              size="sm"
+              className="hidden sm:inline-flex bg-primary text-xs font-semibold text-primary-foreground hover:bg-primary-dark"
             >
               <Link to="/inscripcion">Inscripciones</Link>
             </Button>
-            <UserNav />
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen((open) => !open)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-white text-foreground transition-colors hover:bg-secondary"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-navigation"
+              aria-label={isMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+            >
+              {isMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            </button>
           </div>
-
-          {/* Mobile menu button */}
-          <button
-            type="button"
-            onClick={() => setIsMenuOpen((open) => !open)}
-            className="md:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-navigation"
-            aria-label={isMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
-          >
-            {isMenuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
-          </button>
         </div>
 
-        {/* Mobile navigation */}
+        {/* Mobile & Tablet drawer */}
         <AnimatePresence initial={false}>
           {isMenuOpen && (
             <motion.div
@@ -175,53 +194,57 @@ const Header = () => {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="md:hidden overflow-hidden"
+              transition={{ duration: 0.22, ease: 'easeInOut' }}
+              className="overflow-hidden xl:hidden"
             >
-              <div className="flex flex-col py-4 border-t border-border">
-                {navLinks.map((link) => (
-                  <NavLink
-                    key={link.name}
-                    to={link.href}
-                    end={link.href === '/'}
-                    className={({ isActive }) =>
-                      cn(
-                        'font-medium py-3 transition-colors hover:text-primary',
-                        isActive ? 'text-primary' : 'text-foreground'
-                      )
-                    }
+              <div className="mt-3 max-h-[calc(100dvh-6.5rem)] overflow-y-auto border-t border-border pt-3 pb-4">
+                <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                  {navLinks.map((link) => (
+                    <NavLink
+                      key={link.name}
+                      to={link.href}
+                      end={link.href === '/'}
+                      className={({ isActive }) =>
+                        cn(
+                          'rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                          isActive
+                            ? 'bg-primary/10 font-semibold text-primary'
+                            : 'text-foreground hover:bg-secondary'
+                        )
+                      }
+                    >
+                      {link.name}
+                    </NavLink>
+                  ))}
+                </div>
+
+                <div className="mt-4 flex flex-col gap-2.5 border-t border-border pt-4 sm:flex-row">
+                  <Button
+                    asChild
+                    className="w-full bg-primary font-semibold text-primary-foreground hover:bg-primary-dark sm:flex-1"
                   >
-                    {link.name}
-                  </NavLink>
-                ))}
-                <Button
-                  asChild
-                  variant="default"
-                  className="bg-gradient-primary hover:opacity-90 w-full font-semibold mt-4 text-white shadow-sm"
-                >
-                  <Link to="/inscripcion">Inscripciones</Link>
-                </Button>
-                <div className="pt-4 mt-4 border-t border-border">
+                    <Link to="/inscripcion">Inscripciones</Link>
+                  </Button>
                   {isAuthenticated && user ? (
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-3">
-                        <Avatar className="h-10 w-10">
-                          <AvatarFallback>{user.email.charAt(0).toUpperCase()}</AvatarFallback>
+                    <div className="flex items-center justify-between rounded-lg border border-border px-3 py-2 sm:flex-1">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <Avatar className="h-8 w-8 shrink-0">
+                          <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+                            {user.email.charAt(0).toUpperCase()}
+                          </AvatarFallback>
                         </Avatar>
-                        <div>
-                          <p className="text-sm font-medium leading-none capitalize">{user.role}</p>
-                          <p className="text-xs leading-none text-muted-foreground">
-                            {user.email}
-                          </p>
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold capitalize text-foreground">{user.role}</p>
+                          <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                         </div>
                       </div>
                       <Button variant="ghost" size="icon" onClick={logout} aria-label="Cerrar sesión">
-                        <LogOut className="h-5 w-5" aria-hidden="true" />
+                        <LogOut className="h-4 w-4" aria-hidden="true" />
                       </Button>
                     </div>
                   ) : (
-                    <Button asChild className="w-full">
-                      <Link to="/login">Login</Link>
+                    <Button asChild variant="outline" className="w-full border-border font-medium sm:w-auto">
+                      <Link to="/login">Ingresar</Link>
                     </Button>
                   )}
                 </div>

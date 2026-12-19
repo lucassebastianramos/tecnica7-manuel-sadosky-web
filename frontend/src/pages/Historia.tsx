@@ -1,295 +1,198 @@
-import { BookOpen, School, Calendar, Building } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { motion } from "framer-motion";
-import BlurText from "@/components/ui/BlurText";
-import {HistoryIcon} from "lucide-react"
+import PageHeader from '@/components/PageHeader';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 15 },
-  visible: { opacity: 1, y: 0 }
-};
-const fast = { duration: 0.15 };
-
-const handleAnimationComplete = () => {
-  console.log('Animation completed!');
-};
+const hitos = [
+  {
+    year: '1911',
+    title: 'Fundación',
+    description:
+      'Fundada el 24 de diciembre como Escuela Secundaria de Mujeres "Julia Moreno de Moreno", orientada a la formación en oficios y talleres prácticos.',
+  },
+  {
+    year: '1924',
+    title: 'Incorporación institucional',
+    description:
+      'El 20 de julio, por iniciativa de la presidenta Rosa V., la escuela se incorpora al Consejo Nacional de Mujeres de la Confederación Nacional de Beneficencia.',
+  },
+  {
+    year: '1960',
+    title: 'Transformación a E.N.E.T. N°1',
+    description:
+      'Se actualizan los planes de estudio técnicos y la institución pasa a denominarse Escuela Nacional de Educación Técnica N°1.',
+  },
+  {
+    year: '1965',
+    title: 'Sede en Banfield',
+    description:
+      'Se adquiere la histórica casona de Manuel Acevedo 1864, en Banfield, emplazamiento actual de nuestra escuela.',
+  },
+  {
+    year: '1980',
+    title: 'Construcción del edificio actual',
+    description:
+      'El 21 de marzo el Ministerio de Educación de la Nación asume la obra del nuevo edificio escolar.',
+  },
+  {
+    year: '2000',
+    title: 'Consolidación como E.E.S.T. N°7',
+    description:
+      'Finalización de la obra edilicia y consolidación como Escuela de Educación Secundaria Técnica N°7 "Manuel Sadosky" de Lomas de Zamora.',
+  },
+];
 
 const Historia = () => {
-  const hitos = [
-    {
-      year: "1911",
-      title: "Fundación",
-      description: "Fundada como Escuela Secundaria de Mujeres Julia Moreno de Moreno el 24 de diciembre"
-    },
-    {
-      year: "1924", 
-      title: "Incorporación",
-      description: "Se incorpora al Consejo Nacional de Mujeres de la Confederación Nacional de Beneficencia"
-    },
-    {
-      year: "1960",
-      title: "Transformación",
-      description: "Se modifican los planes de estudio y la escuela pasa a ser E.N.E.T. N°1"
-    },
-    {
-      year: "1965",
-      title: "Nueva Sede",
-      description: "Se compra la casona en Acevedo 1864 de Banfield, ubicación actual"
-    },
-    {
-      year: "1980",
-      title: "Nuevo Edificio",
-      description: "El Ministerio de Educación se hace cargo de la construcción del nuevo edificio"
-    },
-    {
-      year: "2000",
-      title: "E.E.S.T N°7",
-      description: "Finalización de la obra y consolidación como E.E.S.T N°7 de Lomas de Zamora"
-    }
-  ];
-
   return (
-    <div className="flex flex-col min-h-screen relative overflow-hidden">
-      {/* Fondo animado con framer-motion */}
-      <motion.div
-        className="absolute inset-0 -z-10 w-full h-full pointer-events-none"
-        initial={{ opacity: 0.7 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-      >
-        {/* Círculo azul */}
-        <motion.div
-          className="absolute top-[-120px] left-[-120px] bg-blue-200 rounded-full"
-          style={{ width: 400, height: 400, filter: "blur(80px)" }}
-          animate={{ x: [0, 60, 0], y: [0, 40, 0] }}
-          transition={{ repeat: Infinity, duration: 12, ease: "easeInOut" }}
-        />
-        {/* Círculo violeta */}
-        <motion.div
-          className="absolute bottom-[-140px] right-[-140px] bg-purple-200 rounded-full"
-          style={{ width: 350, height: 350, filter: "blur(80px)" }}
-          animate={{ x: [0, -40, 0], y: [0, -60, 0] }}
-          transition={{ repeat: Infinity, duration: 14, ease: "easeInOut" }}
-        />
-        {/* Círculo celeste */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 bg-blue-100 rounded-full"
-          style={{ width: 300, height: 300, filter: "blur(60px)", transform: "translate(-50%, -50%)" }}
-          animate={{ scale: [1, 1.1, 1], opacity: [0.7, 1, 0.7] }}
-          transition={{ repeat: Infinity, duration: 10, ease: "easeInOut" }}
-        />
-      </motion.div>
+    <div className="min-h-screen bg-background">
+      <PageHeader
+        badge="Desde 1911 · Banfield, Lomas de Zamora"
+        title="Nuestra"
+        highlight="Historia"
+        description="Más de un siglo de educación pública en la región sur, acompañando la evolución de la enseñanza técnica desde los oficios tradicionales hasta la programación y los multimedios."
+        breadcrumb={[{ label: 'Historia' }]}
+      />
 
-      <main className="flex-grow">
-        <div className="min-h-screen pt-32 pb-20">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Hero Section */}
-            <motion.div
-              className="text-center space-y-6 mb-16"
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              transition={fast}
-            >
-              <div className="w-20 h-20 bg-gradient-to-br from-red-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto">
-                <HistoryIcon className="h-10 w-10 text-white" />
-              </div>
-    
-              {/* BlurText agregado aquí */}
-              <BlurText
-                text="Más de un siglo formando generaciones con excelencia educativa y compromiso social."
-                delay={150}
-                animateBy="words"
-                direction="top"
-                onAnimationComplete={handleAnimationComplete}
-                className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-4"
-              />
-              <h1 className="font-heading font-bold text-4xl lg:text-6xl text-foreground">
-                Nuestra <span className="text-primary">Historia</span>
-              </h1>
-            </motion.div>
-
-            {/* Quienes Somos */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <Card className="card-elegant p-8 mb-16">
-                <div className="grid lg:grid-cols-2 gap-8 items-center">
-                  <div className="space-y-6">
-                    <div className="flex items-center space-x-3">
-                      <School className="h-8 w-8 text-primary" />
-                      <h2 className="font-heading font-bold text-2xl text-foreground">¿Quiénes Somos?</h2>
-                    </div>
-
-                    <p className="text-muted-foreground leading-relaxed">
-                      La E.E.S.T N°7 tiene el propósito de atraer a jóvenes egresados y formarlos con
-                      conocimientos útiles mediante talleres especializados y una formación integral
-                      que combina teoría y práctica.
-                    </p>
-
-                    <p className="text-muted-foreground leading-relaxed">
-                      Los ciclos electivos tienen las materias comunes, junto a talleres fundamentales
-                      para el ciclo básico. En el ciclo superior tendrán la oportunidad de elegir
-                      especialización entre <strong className="text-primary">Multimedios</strong> y{' '}
-                      <strong className="text-primary">Programación</strong>, con talleres específicos
-                      de cada tecnicatura.
-                    </p>
-
-                    <p className="text-muted-foreground leading-relaxed">
-                      Durante el último año (7mo) se llevan a cabo las prácticas profesionalizantes
-                      (pasantías) para desarrollar sus oportunidades laborales y su futuro profesional.
-                    </p>
-                  </div>
-                  
-                  <div className="bg-gradient-card rounded-xl p-6">
-                    <div className="text-center space-y-4">
-                      <Building className="h-12 w-12 text-primary mx-auto" />
-                      <h3 className="font-heading font-bold text-xl text-foreground">
-                        Educación Técnica de Excelencia
-                      </h3>
-                      <p className="text-muted-foreground text-sm">
-                        Formando técnicos capacitados con conocimientos que demanda el mercado laboral actual
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </Card>
-            </motion.div>
-
-            {/* Línea de Tiempo */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <div className="mb-16">
-                <div className="text-center mb-12">
-                  <h2 className="font-heading font-bold text-3xl text-foreground mb-4">
-                    Un Poco Más de <span className="text-primary">Historia</span>
-                  </h2>
-                  <p className="text-muted-foreground text-lg">
-                    Más de un siglo de trayectoria educativa y evolución constante
-                  </p>
-                </div>
-                
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {hitos.map((hito, index) => (
-                    <Card key={index} className="card-elegant hover:shadow-glow transition-all duration-300">
-                      <CardHeader className="text-center pb-4">
-                        <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-2">
-                          <Calendar className="h-6 w-6 text-primary" />
-                        </div>
-                        <CardTitle className="font-heading text-2xl text-primary font-bold">
-                          {hito.year}
-                        </CardTitle>
-                        <CardDescription className="font-semibold text-foreground">
-                          {hito.title}
-                        </CardDescription>
-                      </CardHeader>
-                      <CardContent className="text-center">
-                        <p className="text-muted-foreground text-sm leading-relaxed">
-                          {hito.description}
-                        </p>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Historia Detallada */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <Card className="card-elegant p-8 mb-16">
-                <div className="space-y-6">
-                  <h2 className="font-heading font-bold text-2xl text-foreground text-center mb-8">
-                    Historia Detallada
-                  </h2>
-
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div className="space-y-4">
-                      <h3 className="font-heading font-semibold text-lg text-foreground">Los Primeros Años</h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm">
-                        La institución originalmente se llamaba Escuela Secundaria de Mujeres Julia Moreno de Moreno,
-                        fundada el 24 de diciembre de 1911. Su objetivo era lograr preparar jóvenes con talleres
-                        como cocina, planchado, corte y confección. Posteriormente se agregaron más talleres como
-                        lencería, florería, encajes, arte y música.
-                      </p>
-
-                      <p className="text-muted-foreground leading-relaxed text-sm">
-                        El 20 de Julio de 1924 por una iniciativa de la Señora Presidenta Rosa V. la escuela se
-                        incorpora al Consejo Nacional de Mujeres de la Confederación Nacional de Beneficencia.
-                        En 1937 se agregaron taquigrafía, mecanografía, lectura selecta, artística, etc.
-                      </p>
-                    </div>
-
-                    <div className="space-y-4">
-                      <h3 className="font-heading font-semibold text-lg text-foreground">Modernización</h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm">
-                        En 1960 se modifican los planes de estudio y la escuela pasa a ser E.N.E.T. N°1.
-                        Cinco años después se compra una vieja casona en Acevedo 1864 de Banfield, que es
-                        donde se encuentra actualmente la escuela.
-                      </p>
-
-                      <p className="text-muted-foreground leading-relaxed text-sm">
-                        El 21 de Marzo de 1980 el Ministerio de Educación de la Nación se hizo cargo de
-                        la construcción del nuevo edificio, después de 20 años, se finalizó la obra de
-                        la nueva escuela E.E.S.T N°7 de Lomas de Zamora.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </Card>
-            </motion.div>
-
-            {/* Call to Action */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <Card className="card-elegant bg-gradient-card p-8 text-center">
-                <div className="space-y-6">
-                  <BookOpen className="h-16 w-16 text-primary mx-auto" />
-                  <h3 className="font-heading font-bold text-3xl text-foreground">
-                    Formá Parte de Nuestra Historia
-                  </h3>
-                  <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-                    Más de un siglo de excelencia educativa nos respalda. Sumate a las nuevas generaciones
-                    de técnicos que continúan escribiendo esta historia.
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                    <Button size="lg" className="bg-gradient-primary hover:opacity-90 font-bold px-8" asChild>
-                      <Link to="/programacion">Programación</Link>
-                    </Button>
-                    <Button size="lg" className="bg-gradient-primary hover:opacity-90 font-bold px-8" asChild>
-                      <Link to="/multimedios">Multimedios</Link>
-                    </Button>
-                    <Button variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold px-8" asChild>
-                      <Link to="/contacto">Contactanos</Link>
-                    </Button>
-                  </div>
-                </div>
-              </Card>
-            </motion.div>
+      <div className="container mx-auto space-y-12 py-12 lg:py-16">
+        {/* Identidad actual */}
+        <section className="grid gap-6 rounded-xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-4 lg:col-span-8">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+              Quiénes somos
+            </p>
+            <h2 className="font-heading text-2xl font-bold text-foreground">
+              E.E.S.T. N°7 &ldquo;Manuel Sadosky&rdquo;
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Nuestra escuela tiene el propósito de brindar a jóvenes de Banfield y Lomas de Zamora una
+              formación secundaria técnica integral que combina teoría, talleres especializados y
+              práctica profesional real.
+            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Luego de los tres años comunes de Ciclo Básico, los estudiantes eligen su especialidad
+              entre <strong className="font-semibold text-foreground">Programación</strong> y{' '}
+              <strong className="font-semibold text-foreground">Multimedios</strong>. En el último año
+              (7° año) realizan prácticas profesionalizantes en empresas y organismos locales.
+            </p>
           </div>
-        </div>
-      </main>
+
+          <div className="flex flex-col justify-between rounded-lg border border-border bg-surface p-5 lg:col-span-4">
+            <div className="space-y-2">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
+                Epónimo
+              </p>
+              <h3 className="font-heading text-lg font-bold text-foreground">
+                Dr. Manuel Sadosky
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Matemático, científico y pionero de la computación en la Argentina, referente de la
+                educación pública y el desarrollo tecnológico nacional.
+              </p>
+            </div>
+            <p className="mt-4 border-t border-border pt-3 font-mono text-xs text-muted-foreground">
+              Manuel Acevedo 1864 &middot; Banfield
+            </p>
+          </div>
+        </section>
+
+        {/* Cronología editorial */}
+        <section className="space-y-6">
+          <div className="space-y-2">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+              Línea de tiempo · 1911 — Presente
+            </p>
+            <h2 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
+              Hitos de nuestra trayectoria
+            </h2>
+          </div>
+
+          <ol className="divide-y divide-border rounded-xl border border-border bg-card">
+            {hitos.map((hito) => (
+              <li
+                key={hito.year}
+                className="grid gap-2 p-5 sm:grid-cols-[6rem_1fr] sm:gap-6 sm:p-6"
+              >
+                <span className="font-mono text-xl font-bold text-primary sm:text-2xl">
+                  {hito.year}
+                </span>
+                <div className="min-w-0 space-y-1">
+                  <h3 className="font-heading text-lg font-bold text-foreground">{hito.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    {hito.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Relato histórico detallado */}
+        <section className="rounded-xl border border-border bg-card p-6 sm:p-8">
+          <h2 className="mb-6 font-heading text-2xl font-bold text-foreground">
+            Reseña histórica
+          </h2>
+          <div className="grid gap-8 md:grid-cols-2">
+            <div className="space-y-3">
+              <h3 className="font-heading text-lg font-semibold text-foreground">
+                Los primeros años (1911–1959)
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                La institución nació el 24 de diciembre de 1911 como Escuela Secundaria de Mujeres
+                &ldquo;Julia Moreno de Moreno&rdquo;, con talleres prácticos de cocina, planchado,
+                corte y confección. Con el tiempo incorporó lencería, florería, encajes, arte y música.
+              </p>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                El 20 de julio de 1924 se incorporó al Consejo Nacional de Mujeres de la Confederación
+                Nacional de Beneficencia, y en 1937 sumó disciplinas administrativas como taquigrafía,
+                mecanografía y lectura selecta.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <h3 className="font-heading text-lg font-semibold text-foreground">
+                Modernización y sede actual (1960–Presente)
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                En 1960 se transformaron los planes de estudio y pasó a ser E.N.E.T. N°1. Cinco años
+                después se adquirió la antigua casona de Manuel Acevedo 1864 en Banfield, sede en la
+                que continúa funcionando hasta hoy.
+              </p>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                El 21 de marzo de 1980 el Ministerio de Educación de la Nación inició la construcción
+                del nuevo edificio, completado tras veinte años para dar lugar a la actual E.E.S.T.
+                N°7 de Lomas de Zamora.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="rounded-xl border border-border bg-surface p-6 sm:p-8">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="space-y-1.5">
+              <h2 className="font-heading text-xl font-bold text-foreground sm:text-2xl">
+                Conocé la propuesta actual de la escuela
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Explorá nuestras especialidades técnicas o las instalaciones en el recorrido virtual.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row shrink-0">
+              <Button asChild className="bg-primary font-semibold text-primary-foreground hover:bg-primary-dark">
+                <Link to="/programacion">
+                  Programación <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="border-border bg-card font-semibold">
+                <Link to="/multimedios">Multimedios</Link>
+              </Button>
+              <Button asChild variant="outline" className="border-border bg-card font-semibold">
+                <Link to="/tour-virtual">Tour Virtual</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 };

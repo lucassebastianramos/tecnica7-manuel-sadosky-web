@@ -1,244 +1,149 @@
-import { Building2, BookOpen, Users, Target, Download } from 'lucide-react';
+import { Download, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import PageHeader from '@/components/PageHeader';
 import horariosCicloBasico from '@/assets/Horarios ciclo basico (4).xlsx';
-import { motion } from "framer-motion";
-import {Cpu} from "lucide-react";
-import { BookOpen as BookOpen2 } from 'lucide-react';
-import {HistoryIcon} from "lucide-react"
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 15 },
-  visible: { opacity: 1, y: 0 }
-};
-const fast = { duration: 0.15 };
+const ejesCicloBasico = [
+  {
+    num: '01',
+    title: 'Común a todas las especialidades',
+    description:
+      'Formación base común que garantiza la movilidad de estudiantes entre escuelas técnicas de la Provincia de Buenos Aires.',
+  },
+  {
+    num: '02',
+    title: 'Estrategia didáctica de taller',
+    description:
+      'Metodología práctica donde se prioriza el hacer, el trabajo colaborativo y la reflexión sobre cada experiencia.',
+  },
+  {
+    num: '03',
+    title: 'Articulación hacia el Ciclo Superior',
+    description:
+      'En 3° año los saberes técnicos se vinculan directamente con las especialidades de Programación y Multimedios.',
+  },
+];
 
 const CicloBasico = () => {
   return (
-    <div className="flex flex-col min-h-screen relative overflow-hidden">
-      {/* Fondo animado con framer-motion */}
-      <motion.div
-        className="absolute inset-0 -z-10 w-full h-full pointer-events-none"
-        initial={{ opacity: 0.8 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-      >
-        {/* Círculo amarillo grande */}
-        <motion.div
-          className="absolute top-[-120px] left-[-120px] bg-yellow-200 rounded-full"
-          style={{ width: 420, height: 420, filter: "blur(90px)" }}
-          animate={{ x: [0, 60, 0], y: [0, 40, 0] }}
-          transition={{ repeat: Infinity, duration: 13, ease: "easeInOut" }}
-        />
-        {/* Círculo naranja claro */}
-        <motion.div
-          className="absolute bottom-[-140px] right-[-140px] bg-orange-200 rounded-full"
-          style={{ width: 370, height: 370, filter: "blur(80px)" }}
-          animate={{ x: [0, -40, 0], y: [0, -60, 0] }}
-          transition={{ repeat: Infinity, duration: 15, ease: "easeInOut" }}
-        />
-        {/* Círculo amarillo suave */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 bg-yellow-100 rounded-full"
-          style={{ width: 320, height: 320, filter: "blur(70px)", transform: "translate(-50%, -50%)" }}
-          animate={{ scale: [1, 1.1, 1], opacity: [0.7, 1, 0.7] }}
-          transition={{ repeat: Infinity, duration: 11, ease: "easeInOut" }}
-        />
-      </motion.div>
+    <div className="min-h-screen bg-background">
+      <PageHeader
+        badge="1° a 3° Año · Formación Común"
+        title="Ciclo"
+        highlight="Básico Técnico"
+        description="Los primeros 3 años de formación secundaria técnica común a todas las especialidades, donde priorizamos el hacer y reflexionar sobre lo que se hace."
+        breadcrumb={[{ label: 'Ciclo Básico' }]}
+      />
 
-      <main className="flex-grow">
-        <div className="min-h-screen pt-32 pb-20">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Hero Section */}
-            <motion.div
-              className="text-center space-y-6 mb-16"
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <div className="w-20 h-20 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-2xl flex items-center justify-center mx-auto">
-                <BookOpen className="h-10 w-10 text-white" />
+      <div className="container mx-auto space-y-10 py-12 lg:py-16">
+        {/* Saber Hacer & Metodología */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          <article className="rounded-xl border border-border bg-card p-6 sm:p-8 space-y-4">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+              Estructura · 7 años
+            </p>
+            <h2 className="font-heading text-2xl font-bold text-foreground">Saber Hacer</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              La Escuela de Educación Secundaria Técnica ofrece una trayectoria obligatoria de siete
+              años organizada en dos ciclos: el <strong className="font-semibold text-foreground">Ciclo Básico</strong>,
+              de tres años de duración y común a todas las tecnicaturas, y el{' '}
+              <strong className="font-semibold text-foreground">Ciclo Superior</strong>, de cuatro años orientado a la especialidad elegida.
+            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              En nuestra institución las orientaciones son{' '}
+              <strong className="font-semibold text-primary">Programación</strong> y{' '}
+              <strong className="font-semibold text-primary">Multimedios</strong>. Al finalizar, cada estudiante
+              recibe el título oficial de Técnico en el área ocupacional elegida.
+            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Conforme a la normativa vigente de la Provincia de Buenos Aires, los ciclos básicos
+              acercan a los estudiantes a las especialidades de la escuela desde el inicio de su formación.
+            </p>
+          </article>
+
+          <article className="rounded-xl border border-border bg-card p-6 sm:p-8 space-y-4">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+              Enfoque pedagógico
+            </p>
+            <h2 className="font-heading text-2xl font-bold text-foreground">Metodología de Taller</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Los contenidos de la Formación Técnica Específica del Ciclo Básico se organizan en
+              módulos que utilizan preponderantemente la estrategia didáctica de taller, priorizando el{' '}
+              <strong className="font-semibold text-foreground">hacer y el reflexionar sobre lo que se hace</strong>.
+            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Aunque los aprendizajes resulten individuales, el{' '}
+              <strong className="font-semibold text-foreground">aprender con el otro</strong> constituye la clave
+              motivacional, metodológica y organizacional desde donde se diseñan y desarrollan las actividades.
+            </p>
+          </article>
+        </div>
+
+        {/* Ejes clave — ledger de 3 columnas sobrio */}
+        <div className="divide-y divide-border rounded-xl border border-border bg-card md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
+          {ejesCicloBasico.map((eje) => (
+            <div key={eje.num} className="space-y-2.5 p-6 sm:p-7">
+              <span className="font-mono text-xs font-semibold text-primary">{eje.num}</span>
+              <h3 className="font-heading text-lg font-bold text-foreground">{eje.title}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{eje.description}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Descarga de Horarios */}
+        <div className="rounded-xl border border-border bg-surface p-6 sm:p-8">
+          <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <Download className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h1 className="font-heading font-bold text-4xl lg:text-6xl text-foreground">
-                Ciclo <span className="text-primary">Básico</span>
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                Los primeros 3 años de formación técnica común a todas las especialidades,
-                donde priorizamos el <strong>HACER Y REFLEXIONAR SOBRE LO QUE SE HACE</strong>.
-              </p>
-            </motion.div>
-
-            {/* Main Content */}
-            <motion.div
-              className="grid lg:grid-cols-2 gap-12 mb-16"
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <Card className="card-elegant p-8">
-                <div className="space-y-6">
-                  <div className="flex items-center space-x-3 mb-6">
-                    <Target className="h-8 w-8 text-primary" />
-                    <h2 className="font-heading font-bold text-2xl text-foreground">¡SABER HACER!</h2>
-                  </div>
-
-                  <p className="text-muted-foreground leading-relaxed">
-                    En la Escuela de Educación Secundaria Técnica, conforman alternativas de educación obligatoria,
-                    con siete años de duración, definidas como unidades pedagógicas y organizativas, están constituidas
-                    por dos Ciclos, siendo el primero de ellos Básico (CICLO BÁSICO), de tres años de duración y común
-                    a todas las tecnicaturas y el segundo Superior de cuatro años de duración y orientado a cada una
-                    de las especialidades implementadas por la Jurisdicción.
-                  </p>
-
-                  <p className="text-muted-foreground leading-relaxed">
-                    En nuestro caso son la de <strong className="text-primary">Programación</strong> y{' '}
-                    <strong className="text-primary">Multimedia</strong>, el alumno recibe el título de Técnico
-                    en el área ocupacional específica elegida.
-                  </p>
-
-                  <p className="text-muted-foreground leading-relaxed">
-                    A raíz de la nueva normativa de la provincia de Buenos Aires, los ciclos básicos de las escuelas técnicas estarán orientados a las especialidades que ofrece la institución. Esto permitirá a los estudiantes tener un primer acercamiento a las áreas de su interés desde el inicio de su formación.
-                  </p>
-                </div>
-              </Card>
-
-              <Card className="card-elegant p-8">
-                <div className="space-y-6">
-                  <div className="flex items-center space-x-3 mb-6">
-                    <BookOpen className="h-8 w-8 text-accent" />
-                    <h2 className="font-heading font-bold text-2xl text-foreground">Metodología</h2>
-                  </div>
-
-                  <p className="text-muted-foreground leading-relaxed">
-                    Los contenidos de enseñanza de la Formación Técnica Específica del Ciclo Básico están
-                    organizados en módulos que utilizarán preponderantemente la estrategia didáctica de taller,
-                    ya que aquí se prioriza el <strong>HACER Y EL REFLEXIONAR SOBRE LO QUE SE HACE</strong>.
-                  </p>
-
-                  <p className="text-muted-foreground leading-relaxed">
-                    Aunque los aprendizajes resulten individuales, el <strong className="text-accent">APRENDER CON EL OTRO</strong>,
-                    constituye la clave motivacional, metodológica y organizacional desde donde se diseña y desarrollan
-                    las actividades de aprendizaje y su secuenciación didáctica.
-                  </p>
-                </div>
-              </Card>
-            </motion.div>
-
-            {/* Features Grid */}
-            <motion.div
-              className="grid md:grid-cols-3 gap-8 mb-16"
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <Card className="card-elegant text-center p-6 hover:shadow-glow transition-all duration-300">
-                <CardHeader>
-                  <Users className="h-12 w-12 text-primary mx-auto mb-4" />
-                  <CardTitle className="font-heading text-lg">Común a Todas las Especialidades</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    Formación base común que respeta la movilidad de estudiantes entre instituciones de la Provincia de Buenos Aires.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="card-elegant text-center p-6 hover:shadow-glow transition-all duration-300">
-                <CardHeader>
-                  <Building2 className="h-12 w-12 text-accent mx-auto mb-4" />
-                  <CardTitle className="font-heading text-lg">Estrategia de Taller</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    Metodología preponderante que prioriza el hacer práctico y la reflexión sobre la experiencia de aprendizaje.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="card-elegant text-center p-6 hover:shadow-glow transition-all duration-300">
-                <CardHeader>
-                  <Target className="h-12 w-12 text-primary mx-auto mb-4" />
-                  <CardTitle className="font-heading text-lg">Articulación al Ciclo Superior</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    En 3er año se vinculan los saberes adquiridos con las especialidades del Ciclo Superior Técnico.
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            {/* Horarios Section */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <Card className="card-elegant p-8 mb-16">
-                <div className="flex items-center justify-between flex-wrap gap-4">
-                  <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                      <Download className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-heading font-bold text-xl text-foreground">Horarios del Ciclo Básico</h3>
-                      <p className="text-muted-foreground">Descargá el cronograma de materias y horarios.</p>
-                    </div>
-                  </div>
-                  <Button asChild className="bg-gradient-primary hover:opacity-90 font-bold">
-                    <a href={horariosCicloBasico} download="Horarios Ciclo Básico.xlsx">
-                      Descargar Horarios
-                    </a>
-                  </Button>
-                </div>
-              </Card>
-            </motion.div>
-
-            {/* Important Note */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <Card className="card-elegant bg-gradient-card p-8 text-center">
-                <div className="space-y-4">
-                  <BookOpen className="h-12 w-12 text-primary mx-auto" />
-                  <h3 className="font-heading font-bold text-2xl text-foreground">
-                    Continuidad Educativa
-                  </h3>
-                  <p className="text-muted-foreground max-w-2xl mx-auto">
-                    La Formación Técnica Específica en el Ciclo Básico es común a todas las instituciones
-                    de la Provincia de Buenos Aires, independientemente de la oferta educativa que estas
-                    tengan en el Ciclo Superior Técnico, respetando así la movilidad de los estudiantes.
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
-                    <Button size="lg" className="bg-gradient-primary hover:opacity-90 font-bold" asChild>
-                      <Link to="/programacion">Programación</Link>
-                    </Button>
-                    <Button size="lg" className="bg-gradient-primary hover:opacity-90 font-bold" asChild>
-                      <Link to="/multimedios">Multimedios</Link>
-                    </Button>
-                    <Button variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold" asChild>
-                      <Link to="/contacto">Contactar</Link>
-                    </Button>
-                  </div>
-                </div>
-              </Card>
-            </motion.div>
+              <div className="space-y-1">
+                <h2 className="font-heading text-lg font-bold text-foreground sm:text-xl">
+                  Horarios del Ciclo Básico
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  Descargá la planilla actualizada con el cronograma de materias y talleres (.xlsx).
+                </p>
+              </div>
+            </div>
+            <Button asChild className="w-full bg-primary font-semibold text-primary-foreground hover:bg-primary-dark sm:w-auto">
+              <a href={horariosCicloBasico} download="Horarios Ciclo Básico.xlsx">
+                <Download className="mr-2 h-4 w-4" aria-hidden="true" />
+                Descargar Horarios
+              </a>
+            </Button>
           </div>
         </div>
-      </main>
+
+        {/* Continuidad Educativa */}
+        <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl space-y-2">
+              <h2 className="font-heading text-xl font-bold text-foreground sm:text-2xl">
+                Continuidad hacia el Ciclo Superior
+              </h2>
+              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Al completar 3° año, podés elegir entre nuestras dos especialidades técnicas de 4 años
+                con título oficial de validez nacional.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row shrink-0">
+              <Button asChild className="bg-primary font-semibold text-primary-foreground hover:bg-primary-dark">
+                <Link to="/programacion">
+                  Programación <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="border-border font-semibold hover:bg-secondary">
+                <Link to="/multimedios">Multimedios</Link>
+              </Button>
+              <Button asChild variant="outline" className="border-border font-semibold hover:bg-secondary">
+                <Link to="/inscripcion">Inscripciones</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

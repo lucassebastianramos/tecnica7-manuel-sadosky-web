@@ -1,339 +1,201 @@
-import { Radio as RadioIcon, Mic, Users, Lightbulb, Play } from 'lucide-react';
+import { Radio as RadioIcon, Mic, Users, Lightbulb, ExternalLink, ArrowRight, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { motion } from "framer-motion";
+import PageHeader from '@/components/PageHeader';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 15 },
-  visible: { opacity: 1, y: 0 }
-};
-const fast = { duration: 0.15 };
+const historicalRadios = [
+  { name: 'Viveza Criolla', url: 'https://www.youtube.com/@VivezaCriolla1204' },
+  { name: 'Revueltos', url: 'https://www.youtube.com/@revueltosoficial' },
+  { name: 'El Último Remate', url: 'https://www.youtube.com/@ElUltimoRemate' },
+  { name: 'Cortémosla', url: 'https://www.youtube.com/@cortemosla' },
+  { name: 'Multivibes', url: 'https://www.youtube.com/@multivibes_tec7' },
+  { name: 'Voces Rebeldes', url: 'https://www.youtube.com/@VocesRebeldes' },
+  { name: 'Voz Popular', url: 'https://www.youtube.com/@vozpopular-pk9oy/' },
+];
+
+const objetivos = [
+  {
+    icon: Users,
+    title: 'Ampliar trayectorias',
+    description:
+      'Diversificar las experiencias prácticas y comunicacionales para los estudiantes de la tecnicatura en Multimedios.',
+  },
+  {
+    icon: Lightbulb,
+    title: 'Herramienta pedagógica',
+    description:
+      'Canal de expresión reflexivo y creativo para abordar contenidos curriculares en formato radial y audiovisual.',
+  },
+  {
+    icon: Mic,
+    title: 'Trabajo en equipo',
+    description:
+      'Producción, operación técnica, guión, locución e investigación en espacios complementarios a la jornada escolar.',
+  },
+];
 
 const Radio = () => {
-  const historicalRadios = [
-    { name: "Viveza Criolla", url: "https://www.youtube.com/@VivezaCriolla1204" },
-    { name: "Revueltos", url: "https://www.youtube.com/@revueltosoficial" },
-    { name: "El Último Remate", url: "https://www.youtube.com/@ElUltimoRemate" },
-    { name: "Cortémosla", url: "https://www.youtube.com/@cortemosla" },
-    { name: "Multivibes", url: "https://www.youtube.com/@multivibes_tec7" },
-    { name: "Voces Rebeldes", url: "https://www.youtube.com/@VocesRebeldes" },
-    { name: "Voz Popular", url: "https://www.youtube.com/@vozpopular-pk9oy/" },
-  ];
-
-  const objetivos = [
-    {
-      icon: Users,
-      title: "Ampliar Trayectorias",
-      description: "Diversificar el horizonte de oportunidades y experiencias educativas para alumnos de Multimedios"
-    },
-    {
-      icon: Lightbulb,
-      title: "Herramienta Pedagógica",
-      description: "Canal de expresión lúdico y reflexivo para abordar contenidos curriculares con diversos recursos"
-    },
-    {
-      icon: Mic,
-      title: "Desarrollo de Estrategias",
-      description: "Espacios complementarios que estimulan la investigación, expresión e intercambio educativo"
-    }
-  ];
-
   return (
-    <div className="flex flex-col min-h-screen relative overflow-hidden">
-      {/* Fondo animado con framer-motion */}
-      <motion.div
-        className="absolute inset-0 -z-10 w-full h-full pointer-events-none"
-        initial={{ opacity: 0.7 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-      >
-        {/* Círculo rojo */}
-        <motion.div
-          className="absolute top-[-120px] left-[-120px] bg-red-200 rounded-full"
-          style={{ width: 400, height: 400, filter: "blur(80px)" }}
-          animate={{ x: [0, 60, 0], y: [0, 40, 0] }}
-          transition={{ repeat: Infinity, duration: 12, ease: "easeInOut" }}
-        />
-        {/* Círculo naranja */}
-        <motion.div
-          className="absolute bottom-[-140px] right-[-140px] bg-orange-200 rounded-full"
-          style={{ width: 350, height: 350, filter: "blur(80px)" }}
-          animate={{ x: [0, -40, 0], y: [0, -60, 0] }}
-          transition={{ repeat: Infinity, duration: 14, ease: "easeInOut" }}
-        />
-        {/* Círculo rosado */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 bg-pink-100 rounded-full"
-          style={{ width: 300, height: 300, filter: "blur(60px)", transform: "translate(-50%, -50%)" }}
-          animate={{ scale: [1, 1.1, 1], opacity: [0.7, 1, 0.7] }}
-          transition={{ repeat: Infinity, duration: 10, ease: "easeInOut" }}
-        />
-      </motion.div>
+    <div className="min-h-screen bg-background">
+      <PageHeader
+        badge="Proyecto Institucional · Multimedios"
+        title="Radio"
+        highlight="Escolar"
+        description="Un espacio donde los estudiantes de Multimedios toman y dan la palabra, produciendo programas en vivo, entrevistas y cobertura escolar."
+        breadcrumb={[{ label: 'Radio Escolar' }]}
+      />
 
-      <main className="flex-grow">
-        <div className="min-h-screen pt-32 pb-20">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Hero Section */}
-            <motion.div
-              className="text-center space-y-6 mb-16"
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              transition={fast}
-            >
-              <div className="w-20 h-20 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto">
-                <RadioIcon className="h-10 w-10 text-white" />
+      <div className="container mx-auto space-y-12 py-12 lg:py-16">
+        {/* Objetivos */}
+        <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {objetivos.map((objetivo) => (
+            <article key={objetivo.title} className="rounded-xl border border-border bg-card p-6 space-y-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <objetivo.icon className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h1 className="font-heading font-bold text-4xl lg:text-6xl text-foreground">
-                Radio <span className="text-primary">Escolar</span>
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                Un espacio donde nuestros estudiantes de Multimedios <strong>toman y dan la palabra</strong>,
-                desarrollando sus capacidades comunicativas y creativas.
-              </p>
-            </motion.div>
+              <h2 className="font-heading text-lg font-bold text-foreground">{objetivo.title}</h2>
+              <p className="text-sm leading-relaxed text-muted-foreground">{objetivo.description}</p>
+            </article>
+          ))}
+        </section>
 
-            {/* Objetivos */}
-            <motion.div
-              className="grid md:grid-cols-3 gap-8 mb-16"
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              {objetivos.map((objetivo, index) => (
-                <Card key={index} className="card-elegant hover:shadow-glow transition-all duration-300">
-                  <CardHeader className="text-center pb-4">
-                    <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                      <objetivo.icon className="h-6 w-6 text-red-600" />
-                    </div>
-                    <CardTitle className="font-heading text-lg text-foreground">
-                      {objetivo.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-muted-foreground text-sm leading-relaxed">
-                      {objetivo.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </motion.div>
-
-            {/* Descripción Principal */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <Card className="card-elegant p-8 mb-16">
-                <div className="grid lg:grid-cols-2 gap-8 items-center">
-                  <div className="space-y-6">
-                    <div className="flex items-center space-x-3">
-                      <Mic className="h-8 w-8 text-primary" />
-                      <h2 className="font-heading font-bold text-2xl text-foreground">Nuestro Proyecto Radial</h2>
-                    </div>
-
-                    <p className="text-muted-foreground leading-relaxed">
-                      La radio tiene como objetivo ampliar las trayectorias escolares de los alumnos de la
-                      tecnicatura de Multimedios diversificando el horizonte de oportunidades y experiencias educativas.
-                    </p>
-
-                    <p className="text-muted-foreground leading-relaxed">
-                      Constituyen una nueva herramienta pedagógica que permite abordar, con diversos recursos,
-                      los contenidos curriculares a través de un canal de expresión lúdico y, a la vez, reflexivo.
-                    </p>
-
-                    <p className="text-muted-foreground leading-relaxed">
-                      El Proyecto propone el desarrollo de diferentes estrategias en tiempos y espacios
-                      complementarios a los de la jornada escolar que estimulen la investigación, la expresión
-                      y el intercambio entre los alumnos, los educadores y la comunidad.
-                    </p>
-                  </div>
-
-                  <div className="bg-gradient-card rounded-xl p-6">
-                    <div className="text-center space-y-4">
-                      <RadioIcon className="h-16 w-16 text-primary mx-auto" />
-                      <h3 className="font-heading font-bold text-xl text-foreground">
-                        UN LUGAR DONDE TOMAN Y DAN LA PALABRA
-                      </h3>
-                      <p className="text-muted-foreground text-sm">
-                        Fortaleciendo el sentido de pertenencia institucional y mejorando la calidad de los aprendizajes
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </Card>
-            </motion.div>
-
-            {/* Impacto Educativo */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <Card className="card-elegant p-8 mb-16">
-                <div className="text-center mb-8">
-                  <h2 className="font-heading font-bold text-2xl text-foreground mb-4">
-                    Impacto en la <span className="text-primary">Formación</span>
-                  </h2>
-                  <p className="text-muted-foreground">
-                    Beneficios que aporta la radio a nuestros estudiantes
-                  </p>
-                </div>
-                
-                <div className="grid md:grid-cols-2 gap-8">
-                  <div className="space-y-4">
-                    <h3 className="font-heading font-semibold text-lg text-foreground">Desarrollo Personal</h3>
-                    <ul className="space-y-2 text-muted-foreground">
-                      <li className="flex items-start space-x-2">
-                        <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                        <span>Ponen en valor sus capacidades comunicativas</span>
-                      </li>
-                      <li className="flex items-start space-x-2">
-                        <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                        <span>Fortalecen el sentido de pertenencia a la institución</span>
-                      </li>
-                      <li className="flex items-start space-x-2">
-                        <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></span>
-                        <span>Promueven nuevas formas de participación</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div className="space-y-4">
-                    <h3 className="font-heading font-semibold text-lg text-foreground">Aprendizaje Colaborativo</h3>
-                    <ul className="space-y-2 text-muted-foreground">
-                      <li className="flex items-start space-x-2">
-                        <span className="w-2 h-2 bg-accent rounded-full mt-2 flex-shrink-0"></span>
-                        <span>Mejoran permanentemente la calidad de los aprendizajes</span>
-                      </li>
-                      <li className="flex items-start space-x-2">
-                        <span className="w-2 h-2 bg-accent rounded-full mt-2 flex-shrink-0"></span>
-                        <span>Facilitan el intercambio entre estudiantes y educadores</span>
-                      </li>
-                      <li className="flex items-start space-x-2">
-                        <span className="w-2 h-2 bg-accent rounded-full mt-2 flex-shrink-0"></span>
-                        <span>Conectan la escuela con la comunidad</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </Card>
-            </motion.div>
-
-            {/* Reproductor de Radio */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <Card className="card-elegant p-8 text-center mb-16">
-                <div className="space-y-6">
-                  <div className="flex items-center justify-center space-x-3">
-                    <Play className="h-8 w-8 text-primary" />
-                    <h2 className="font-heading font-bold text-2xl text-foreground">Escuchá Nuestra Radio</h2>
-                  </div>
-
-                  <p className="text-muted-foreground">
-                    Transmisión en vivo y programas grabados por nuestros estudiantes
-                  </p>
-
-                  <div className="aspect-video bg-muted rounded-lg flex items-center justify-center">
-                    <iframe
-                      className="w-full h-full rounded-lg"
-                      src="https://www.youtube.com/embed/live_stream?channel=CHANNEL_ID"
-                      title="YouTube video player"
-                      frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    ></iframe>
-                  </div>
-                </div>
-              </Card>
-            </motion.div>
-
-            {/* Radios Históricas */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <div className="mb-16">
-                <div className="text-center mb-12">
-                  <h2 className="font-heading font-bold text-3xl text-foreground mb-4">
-                    Radios <span className="text-primary">Históricas</span>
-                  </h2>
-                  <p className="text-muted-foreground text-lg">
-                    Proyectos de radio de 7mos años anteriores
-                  </p>
-                </div>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {historicalRadios.map((radio, index) => (
-                    <Card key={index} className="card-elegant hover:shadow-glow transition-all duration-300">
-                      <CardHeader className="text-center pb-4">
-                        <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-2">
-                          <RadioIcon className="h-6 w-6 text-red-600" />
-                        </div>
-                        <CardTitle className="font-heading text-xl text-primary font-bold">
-                          {radio.name}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent className="text-center">
-                        <Button asChild>
-                          <a href={radio.url} target="_blank" rel="noopener noreferrer">
-                            Ver Canal
-                          </a>
-                        </Button>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Call to Action */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={fast}
-            >
-              <Card className="card-elegant bg-gradient-card p-8 text-center">
-                <div className="space-y-6">
-                  <Mic className="h-16 w-16 text-primary mx-auto" />
-                  <h3 className="font-heading font-bold text-3xl text-foreground">
-                    ¿Te Interesa la Comunicación?
-                  </h3>
-                  <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-                    En la especialidad de Multimedios podrás participar de este y otros proyectos
-                    comunicacionales que te prepararán para el mundo profesional.
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                    <Button size="lg" className="bg-gradient-primary hover:opacity-90 font-bold px-8" asChild>
-                      <Link to="/multimedios">Conocé Multimedios</Link>
-                    </Button>
-                    <Button variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold px-8" asChild>
-                      <Link to="/contacto">Más Información</Link>
-                    </Button>
-                  </div>
-                </div>
-              </Card>
-            </motion.div>
+        {/* Proyecto Radial + Impacto */}
+        <section className="grid gap-6 rounded-xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-4 lg:col-span-7">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+              Nuestro proyecto
+            </p>
+            <h2 className="font-heading text-2xl font-bold text-foreground">
+              Un lugar donde toman y dan la palabra
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              La radio escolar amplía las trayectorias educativas de los estudiantes de Multimedios,
+              incorporando producción de aire, operación de consola, entrevistas y edición multimedia.
+            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Estimula la investigación, la expresión oral y el intercambio entre estudiantes,
+              docentes y vecinos de Banfield, fortaleciendo el sentido de pertenencia institucional.
+            </p>
           </div>
-        </div>
-      </main>
+
+          <div className="space-y-5 rounded-lg border border-border bg-surface p-5 lg:col-span-5">
+            <div>
+              <h3 className="font-heading text-base font-bold text-foreground">Desarrollo personal</h3>
+              <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
+                <li>&middot; Puesta en valor de capacidades comunicativas.</li>
+                <li>&middot; Sentido de pertenencia y participación estudiantil.</li>
+                <li>&middot; Expresión responsable frente al micrófono y la cámara.</li>
+              </ul>
+            </div>
+            <div className="border-t border-border pt-4">
+              <h3 className="font-heading text-base font-bold text-foreground">Aprendizaje colaborativo</h3>
+              <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
+                <li>&middot; Producción conjunta entre cursos y docentes.</li>
+                <li>&middot; Vinculación de la escuela técnica con la comunidad.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Canal Oficial en YouTube (reemplaza el iframe roto CHANNEL_ID) */}
+        <section className="rounded-xl border border-slate-800 bg-slate-950 p-6 text-white sm:p-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-sky-300">
+                <RadioIcon className="h-4 w-4" aria-hidden="true" />
+                <span>Transmisiones y archivo</span>
+              </div>
+              <h2 className="font-heading text-2xl font-bold text-white">
+                Escuchá y mirá las producciones en YouTube
+              </h2>
+              <p className="max-w-2xl text-sm leading-relaxed text-slate-300">
+                Los programas en vivo, entrevistas y emisiones grabadas por los cursos de 7° año se
+                publican en el canal de la escuela y en los canales propios de cada camada.
+              </p>
+            </div>
+            <Button
+              asChild
+              size="lg"
+              className="w-full shrink-0 bg-white font-semibold text-slate-950 hover:bg-slate-100 sm:w-auto"
+            >
+              <a
+                href="https://www.youtube.com/@Tecnica7Banfield"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2"
+              >
+                <Youtube className="h-4 w-4" aria-hidden="true" />
+                <span>Canal de la Técnica 7</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </Button>
+          </div>
+        </section>
+
+        {/* Radios Históricas */}
+        <section className="space-y-6">
+          <div className="space-y-2">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+              Archivo estudiantil
+            </p>
+            <h2 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
+              Radios Históricas de 7° Año
+            </h2>
+            <p className="text-sm text-muted-foreground sm:text-base">
+              Canales producidos por promociones anteriores de la tecnicatura en Multimedios.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {historicalRadios.map((radio) => (
+              <a
+                key={radio.name}
+                href={radio.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/50 hover:bg-surface/60"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <RadioIcon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="truncate font-heading text-base font-bold text-foreground group-hover:text-primary">
+                      {radio.name}
+                    </h3>
+                    <p className="text-xs text-muted-foreground">Canal en YouTube</p>
+                  </div>
+                </div>
+                <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="rounded-xl border border-border bg-surface p-6 sm:p-8">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1">
+              <h2 className="font-heading text-xl font-bold text-foreground">
+                ¿Te interesa la comunicación y producción audiovisual?
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Conocé el plan completo de la especialidad Técnico en Multimedios.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row shrink-0">
+              <Button asChild className="bg-primary font-semibold text-primary-foreground hover:bg-primary-dark">
+                <Link to="/multimedios">
+                  Ver Multimedios <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="border-border bg-card font-semibold">
+                <Link to="/contacto">Consultar</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 };

@@ -1,5 +1,4 @@
 import { FC } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 interface ImageGalleryProps {
   title: string;
@@ -8,20 +7,21 @@ interface ImageGalleryProps {
 
 const ImageGallery: FC<ImageGalleryProps> = ({ title, images }) => {
   return (
-    <Card className="card-elegant p-8 mb-16">
-      <CardHeader>
-        <CardTitle className="font-heading text-2xl text-foreground">{title}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-          {images.map((image, index) => (
-            <div key={index} className="overflow-hidden rounded-lg">
-              <img src={image} alt={`Gallery image ${index + 1}`} className="w-full h-full object-cover" />
-            </div>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
+    <section className="rounded-xl border border-border bg-card p-5 sm:p-8">
+      <h2 className="mb-5 font-heading text-xl font-bold text-foreground sm:text-2xl">{title}</h2>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+        {images.map((image, index) => (
+          <div key={index} className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-muted">
+            <img
+              src={image}
+              alt={`${title} ${index + 1}`}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+        ))}
+      </div>
+    </section>
   );
 };
 

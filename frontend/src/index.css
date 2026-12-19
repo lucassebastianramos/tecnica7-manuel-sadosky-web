@@ -2,158 +2,150 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tecnica 7 Banfield - Design System 
-Paleta profesional y moderna para institución educativa técnica
+/* E.E.S.T. N°7 "Manuel Sadosky" — Design System
+   Paleta editorial técnica: papel arquitectónico, tinta pizarra y azul cobalto institucional.
 */
 
 @layer base {
   :root {
     /* Backgrounds & Surfaces */
-    --background: 220 50% 98%;
-    --foreground: 220 40% 8%;
-    --surface: 220 30% 96%;
-    --surface-variant: 220 20% 94%;
+    --background: 216 25% 98%;
+    --foreground: 222 47% 11%;
+    --surface: 216 24% 95%;
+    --surface-variant: 216 20% 91%;
 
     /* Card System */
     --card: 0 0% 100%;
-    --card-foreground: 220 40% 8%;
-    --card-border: 220 20% 88%;
+    --card-foreground: 222 47% 11%;
+    --card-border: 216 18% 87%;
 
     /* Navigation & Popover */
     --popover: 0 0% 100%;
-    --popover-foreground: 220 40% 8%;
+    --popover-foreground: 222 47% 11%;
 
-    /* Brand Colors - Technical Blue Theme */
-    --primary: 220 85% 45%;
-    --primary-light: 220 85% 65%;
-    --primary-dark: 220 85% 25%;
+    /* Brand Colors — Azul Cobalto Institucional */
+    --primary: 219 72% 33%;
+    --primary-light: 219 64% 45%;
+    --primary-dark: 221 75% 22%;
     --primary-foreground: 0 0% 100%;
 
-    /* Electric Cyan Accent - identidad tecnológica */
-    --accent: 190 90% 40%;
-    --accent-light: 187 85% 60%;
+    /* Accent Técnico — Azul Acero / Petróleo sobrio */
+    --accent: 199 78% 32%;
+    --accent-light: 199 68% 42%;
     --accent-foreground: 0 0% 100%;
 
     /* Secondary Colors */
-    --secondary: 220 30% 92%;
-    --secondary-foreground: 220 40% 20%;
-    --secondary-hover: 220 30% 88%;
+    --secondary: 216 24% 92%;
+    --secondary-foreground: 222 40% 18%;
+    --secondary-hover: 216 24% 87%;
 
-    /* Muted Tones */
-    --muted: 220 25% 95%;
-    --muted-foreground: 220 25% 45%;
+    /* Muted Tones — contraste AA+ verificado */
+    --muted: 216 22% 94%;
+    --muted-foreground: 215 18% 38%;
 
     /* Status Colors */
-    --destructive: 0 85% 60%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --success: 145 70% 45%;
+    --success: 152 62% 34%;
     --success-foreground: 0 0% 100%;
-    --warning: 40 95% 55%;
+    --warning: 36 88% 42%;
     --warning-foreground: 0 0% 100%;
 
     /* Interactive Elements */
-    --border: 220 25% 88%;
-    --input: 220 25% 92%;
-    --input-border: 220 30% 82%;
-    --ring: 220 85% 45%;
+    --border: 216 18% 87%;
+    --input: 216 20% 93%;
+    --input-border: 216 18% 78%;
+    --ring: 219 72% 33%;
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(220 85% 45%), hsl(220 85% 25%));
-    --gradient-hero: linear-gradient(135deg, hsl(220 85% 45%), hsl(190 90% 40%));
-    --gradient-surface: linear-gradient(180deg, hsl(220 50% 98%), hsl(220 30% 96%));
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(220 30% 98%));
+    /* Restrained Institutional Surfaces (sin gradientes neón) */
+    --gradient-primary: linear-gradient(135deg, hsl(219 72% 33%), hsl(221 75% 24%));
+    --gradient-hero: linear-gradient(180deg, hsl(222 47% 11%), hsl(221 52% 15%));
+    --gradient-surface: hsl(216 25% 98%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(216 24% 97%));
 
-    /* Shadows */
-    --shadow-sm: 0 2px 4px -1px hsl(220 25% 25% / 0.1);
-    --shadow-md: 0 4px 6px -1px hsl(220 25% 25% / 0.15);
-    --shadow-lg: 0 10px 15px -3px hsl(220 25% 25% / 0.2);
-    --shadow-xl: 0 20px 25px -5px hsl(220 25% 25% / 0.25);
-    --shadow-glow: 0 0 30px hsl(220 85% 45% / 0.3);
+    /* Shadows — sutiles y estructurales */
+    --shadow-sm: 0 1px 2px 0 hsl(222 47% 11% / 0.05);
+    --shadow-md: 0 4px 12px -2px hsl(222 47% 11% / 0.07);
+    --shadow-lg: 0 12px 24px -4px hsl(222 47% 11% / 0.09);
+    --shadow-xl: 0 20px 32px -8px hsl(222 47% 11% / 0.12);
+    --shadow-glow: 0 8px 20px -4px hsl(219 72% 33% / 0.18);
 
     /* Animation Values */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-smooth: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 
-    --radius: 0.5rem;
+    --radius: 0.625rem;
 
     --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
+    --sidebar-foreground: 222 30% 24%;
+    --sidebar-primary: 219 72% 33%;
     --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 216 22% 94%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 216 18% 87%;
+    --sidebar-ring: 219 72% 33%;
   }
 
   .dark {
-    /* Dark mode optimized for technical educational environment */
-    --background: 220 25% 8%;
-    --foreground: 220 20% 95%;
-    --surface: 220 25% 12%;
-    --surface-variant: 220 25% 15%;
+    --background: 222 32% 8%;
+    --foreground: 216 20% 95%;
+    --surface: 222 28% 11%;
+    --surface-variant: 222 25% 15%;
 
-    --card: 220 25% 10%;
-    --card-foreground: 220 20% 95%;
-    --card-border: 220 25% 20%;
+    --card: 222 28% 11%;
+    --card-foreground: 216 20% 95%;
+    --card-border: 222 22% 20%;
 
-    --popover: 220 25% 10%;
-    --popover-foreground: 220 20% 95%;
+    --popover: 222 28% 11%;
+    --popover-foreground: 216 20% 95%;
 
-    --primary: 220 85% 65%;
-    --primary-light: 220 85% 75%;
-    --primary-dark: 220 85% 55%;
-    --primary-foreground: 220 25% 8%;
+    --primary: 217 80% 62%;
+    --primary-light: 217 80% 72%;
+    --primary-dark: 219 72% 48%;
+    --primary-foreground: 222 32% 8%;
 
-    --accent: 187 85% 55%;
-    --accent-light: 187 85% 70%;
-    --accent-foreground: 220 25% 8%;
+    --accent: 199 72% 52%;
+    --accent-light: 199 72% 64%;
+    --accent-foreground: 222 32% 8%;
 
-    --secondary: 220 25% 18%;
-    --secondary-foreground: 220 20% 85%;
-    --secondary-hover: 220 25% 22%;
+    --secondary: 222 24% 18%;
+    --secondary-foreground: 216 20% 88%;
+    --secondary-hover: 222 24% 23%;
 
-    --muted: 220 25% 15%;
-    --muted-foreground: 220 20% 65%;
+    --muted: 222 24% 15%;
+    --muted-foreground: 216 16% 68%;
 
-    --destructive: 0 75% 55%;
+    --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
-    --success: 145 60% 50%;
+    --success: 152 55% 45%;
     --success-foreground: 0 0% 100%;
-    --warning: 40 90% 60%;
-    --warning-foreground: 220 25% 8%;
+    --warning: 36 85% 55%;
+    --warning-foreground: 222 32% 8%;
 
-    --border: 220 25% 20%;
-    --input: 220 25% 15%;
-    --input-border: 220 25% 25%;
-    --ring: 220 85% 65%;
+    --border: 222 22% 20%;
+    --input: 222 24% 15%;
+    --input-border: 222 22% 26%;
+    --ring: 217 80% 62%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(220 85% 65%), hsl(220 85% 45%));
-    --gradient-hero: linear-gradient(135deg, hsl(220 85% 55%), hsl(187 85% 55%));
-    --gradient-surface: linear-gradient(180deg, hsl(220 25% 8%), hsl(220 25% 12%));
-    --gradient-card: linear-gradient(145deg, hsl(220 25% 10%), hsl(220 25% 15%));
+    --gradient-primary: linear-gradient(135deg, hsl(217 80% 58%), hsl(219 72% 45%));
+    --gradient-hero: linear-gradient(180deg, hsl(222 35% 7%), hsl(222 32% 11%));
+    --gradient-surface: hsl(222 32% 8%);
+    --gradient-card: linear-gradient(180deg, hsl(222 28% 11%), hsl(222 28% 13%));
 
-    --shadow-sm: 0 2px 4px -1px hsl(0 0% 0% / 0.3);
-    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4);
-    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.5);
-    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.6);
-    --shadow-glow: 0 0 30px hsl(220 85% 65% / 0.4);
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.25);
+    --shadow-md: 0 4px 12px -2px hsl(0 0% 0% / 0.35);
+    --shadow-lg: 0 12px 24px -4px hsl(0 0% 0% / 0.45);
+    --shadow-xl: 0 20px 32px -8px hsl(0 0% 0% / 0.55);
+    --shadow-glow: 0 8px 20px -4px hsl(217 80% 62% / 0.25);
 
-    --sidebar-background: 220 25% 6%;
-    --sidebar-foreground: 220 20% 90%;
-    --sidebar-primary: 220 85% 65%;
-    --sidebar-primary-foreground: 220 25% 8%;
-    --sidebar-accent: 220 25% 12%;
-    --sidebar-accent-foreground: 220 20% 90%;
-    --sidebar-border: 220 25% 18%;
-    --sidebar-ring: 220 85% 65%;
+    --sidebar-background: 222 32% 7%;
+    --sidebar-foreground: 216 20% 90%;
+    --sidebar-primary: 217 80% 62%;
+    --sidebar-primary-foreground: 222 32% 8%;
+    --sidebar-accent: 222 24% 14%;
+    --sidebar-accent-foreground: 216 20% 90%;
+    --sidebar-border: 222 22% 18%;
+    --sidebar-ring: 217 80% 62%;
   }
 }
 
@@ -162,59 +154,48 @@ Paleta profesional y moderna para institución educativa técnica
     border-color: hsl(var(--border));
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7.5rem;
+    overflow-x: clip;
+  }
+
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background: var(--gradient-surface);
     font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: clip;
   }
 
-  /* Smooth scrolling for internal links */
-  html {
-    scroll-behavior: smooth;
+  img,
+  svg,
+  video,
+  iframe {
+    max-width: 100%;
   }
 }
 
 @layer components {
-  /* Hero Section Styles */
-  .hero-section {
-    background: var(--gradient-hero);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
-    animation: float 20s ease-in-out infinite;
-  }
-
-  /* Card Enhancements - lenguaje visual unificado de superficies */
+  /* Architectural card surface — sin blur ni glow neón */
   .card-elegant {
-    background-color: hsl(var(--card) / 0.6);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid hsl(var(--border) / 0.4);
-    box-shadow: var(--shadow-md);
-    transition: var(--transition-smooth);
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   }
 
   .card-elegant:hover {
-    box-shadow: var(--shadow-glow);
-    transform: translateY(-2px);
+    border-color: hsl(var(--primary) / 0.35);
+    box-shadow: var(--shadow-md);
   }
 
-  /* Animated Underlines */
+  /* Subtle editorial underline */
   .link-animated {
     position: relative;
-    transition: var(--transition-smooth);
+    transition: color 0.2s ease;
   }
 
   .link-animated::after {
@@ -224,10 +205,10 @@ Paleta profesional y moderna para institución educativa técnica
     height: 2px;
     bottom: -4px;
     left: 0;
-    background: var(--gradient-primary);
+    background: hsl(var(--primary));
     transform: scaleX(0);
     transform-origin: bottom right;
-    transition: transform 0.3s ease-out;
+    transition: transform 0.25s ease-out;
   }
 
   .link-animated:hover::after {
@@ -235,50 +216,18 @@ Paleta profesional y moderna para institución educativa técnica
     transform-origin: bottom left;
   }
 
-  /* Button Enhancements */
+  /* Subtle button elevation without neon halo */
   .btn-glow:hover {
-    box-shadow: var(--shadow-glow);
+    box-shadow: var(--shadow-md);
   }
 
-  /* Floating Animation */
-  @keyframes float {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    33% { transform: translateY(-10px) rotate(1deg); }
-    66% { transform: translateY(5px) rotate(-1deg); }
+  /* Hide scrollbars cleanly for mobile anchor strips */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
-  /* Pulse for important elements */
-  @keyframes pulse-gentle {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.8; }
-  }
-
-  .pulse-gentle {
-    animation: pulse-gentle 3s ease-in-out infinite;
-  }
-
-  /* Glass morphism effect */
-  .glass {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-  }
-
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: hsl(var(--muted));
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: hsl(var(--primary));
-    border-radius: 4px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary-dark));
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

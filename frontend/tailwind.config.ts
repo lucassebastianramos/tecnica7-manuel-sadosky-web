@@ -14,9 +14,13 @@ export default {
 	theme: {
 		container: {
 			center: true,
-			padding: '2rem',
+			padding: {
+				DEFAULT: '1rem',
+				sm: '1.5rem',
+				lg: '2rem',
+			},
 			screens: {
-				'2xl': '1400px'
+				'2xl': '1320px'
 			}
 		},
 		extend: {
@@ -104,8 +108,9 @@ export default {
 				'bounce': 'cubic-bezier(0.68, -0.55, 0.265, 1.55)'
 			},
 			fontFamily: {
-				'sans': ['Inter', 'system-ui', 'sans-serif'],
-				'heading': ['Poppins', 'system-ui', 'sans-serif']
+				'sans': ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+				'heading': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+				'mono': ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
 			},
 			keyframes: {
 				'accordion-down': {

@@ -1,6 +1,5 @@
 import { FC } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Building } from 'lucide-react';
+import { Building2 } from 'lucide-react';
 
 interface PracticasProfesionalesProps {
   title: string;
@@ -10,22 +9,22 @@ interface PracticasProfesionalesProps {
 
 const PracticasProfesionales: FC<PracticasProfesionalesProps> = ({ title, description, items }) => {
   return (
-    <Card className="card-elegant p-8 mb-16">
-      <CardHeader>
-        <CardTitle className="font-heading text-2xl text-foreground">{title}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p className="text-muted-foreground mb-6">{description}</p>
-        <ul className="space-y-4">
-          {items.map((item, index) => (
-            <li key={index} className="flex items-start">
-              <Building className="h-6 w-6 text-primary mr-4 mt-1 flex-shrink-0" />
-              <span className="text-muted-foreground">{item}</span>
-            </li>
-          ))}
-        </ul>
-      </CardContent>
-    </Card>
+    <section className="rounded-xl border border-border bg-card p-5 sm:p-8">
+      <h2 className="font-heading text-xl font-bold text-foreground sm:text-2xl">{title}</h2>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+        {description}
+      </p>
+      <ul className="mt-6 space-y-3 border-t border-border pt-6">
+        {items.map((item, index) => (
+          <li key={index} className="flex items-start gap-3">
+            <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+            <span className="min-w-0 text-sm leading-relaxed text-foreground/85 sm:text-base">
+              {item}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 };
 

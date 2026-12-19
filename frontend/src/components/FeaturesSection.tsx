@@ -1,241 +1,123 @@
-import {
-  Users,
-  Award,
-  Briefcase,
-  BookOpen,
-  Laptop,
-  Globe,
-  TrendingUp,
-  Cpu,
-  Wrench,
-  FlaskConical,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { staggerContainer, staggerItem } from '@/lib/animations';
-import { cn } from '@/lib/utils';
+import fotoalumnos from '@/assets/fotoalumnos.webp';
 
-interface Feature {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-  stats: string;
-  span: string;
-  featured?: boolean;
-}
-
-const features: Feature[] = [
+const institutionalPillars = [
   {
-    icon: Laptop,
-    title: 'Tecnología de Vanguardia',
+    number: '01',
+    title: 'Talleres y laboratorios propios desde 1° año',
     description:
-      'Laboratorios de informática, talleres de producción audiovisual y equipamiento actualizado para el aprendizaje práctico desde el primer año.',
-    stats: '6 laboratorios y talleres',
-    span: 'md:col-span-2 lg:col-span-4',
-    featured: true,
+      'Equipamiento informático, herramientas de taller, estudio de producción audiovisual y radio escolar integrados al cursado semanal.',
   },
   {
-    icon: Award,
-    title: 'Excelencia Académica',
-    description: '110+ años formando técnicos con los más altos estándares de calidad educativa.',
-    stats: '95% de empleabilidad',
-    span: 'lg:col-span-2',
+    number: '02',
+    title: 'Aprendizaje basado en proyectos reales',
+    description:
+      'El Ciclo Superior simula entornos profesionales: formato de consultora de software en Programación y producción comunicacional en Multimedios.',
   },
   {
-    icon: BookOpen,
-    title: 'Ciclo Básico',
-    description: 'Primeros 3 años comunes: formación fundamental con taller y práctica.',
-    stats: 'Común a todas las orientaciones',
-    span: 'lg:col-span-2',
+    number: '03',
+    title: 'Prácticas Profesionalizantes en 7° año',
+    description:
+      'Pasantías educativas supervisadas en organizaciones y empresas locales como BACOPE S.A., CreaPack, EGEO, Hangar y la Municipalidad de Lomas de Zamora.',
   },
   {
-    icon: Users,
-    title: 'Docentes Especializados',
-    description: 'Profesores con experiencia profesional y académica en cada área técnica.',
-    stats: '100+ docentes expertos',
-    span: 'lg:col-span-2',
+    number: '04',
+    title: 'Título Técnico Oficial con validez nacional',
+    description:
+      'Certificación otorgada por la Dirección General de Cultura y Educación (DGCyE) de la Provincia de Buenos Aires, habilitante para inserción laboral y estudios superiores.',
   },
   {
-    icon: Briefcase,
-    title: 'Inserción Laboral',
-    description: 'Convenios con empresas líderes para prácticas profesionales y primer empleo.',
-    stats: '50+ empresas aliadas',
-    span: 'lg:col-span-2',
+    number: '05',
+    title: 'Educación pública y gratuita en Banfield desde 1911',
+    description:
+      'Más de un siglo de historia institucional en Lomas de Zamora, con comunidad activa, centro de estudiantes y muestras técnicas anuales.',
   },
-  {
-    icon: Globe,
-    title: 'Proyección Internacional',
-    description: 'Programas de intercambio y certificaciones reconocidas internacionalmente.',
-    stats: 'Certificación ISO',
-    span: 'lg:col-span-3',
-  },
-  {
-    icon: TrendingUp,
-    title: 'Formación Continua',
-    description: 'Cursos de capacitación y actualización profesional para egresados y comunidad.',
-    stats: 'Educación permanente',
-    span: 'lg:col-span-3',
-  },
-];
-
-const labHighlights = [
-  { icon: Cpu, label: 'Laboratorio de Programación' },
-  { icon: Wrench, label: 'Taller de Multimedios' },
-  { icon: FlaskConical, label: 'Laboratorio de Ciencias' },
-];
-
-const achievements = [
-  { number: '500+', label: 'Estudiantes Activos' },
-  { number: '110+', label: 'Años de Trayectoria' },
-  { number: 'Miles de', label: 'Egresados' },
-  { number: '100+', label: 'Docentes y Técnicos' },
 ];
 
 const FeaturesSection = () => {
   return (
-    <section id="institucional" className="bg-background py-20" aria-labelledby="features-title">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          className="mb-16 space-y-4 text-center"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.3 }}
-        >
-          <h2 id="features-title" className="font-heading text-4xl font-bold text-foreground lg:text-5xl">
-            ¿Por qué elegir la <span className="text-primary">E.E.S.T. N°7</span>?
-          </h2>
-          <p className="mx-auto max-w-3xl text-xl text-muted-foreground">
-            Somos una institución líder en educación técnica, comprometida con la
-            formación integral de nuestros estudiantes y su inserción exitosa en el mundo laboral.
-          </p>
-        </motion.div>
+    <section
+      id="institucional"
+      className="border-b border-border bg-surface py-16 lg:py-24"
+      aria-labelledby="features-title"
+    >
+      <div className="container mx-auto">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Sticky Editorial Column + Real Photo */}
+          <div className="min-w-0 space-y-6 lg:col-span-5">
+            <div className="space-y-3">
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+                02 &middot; Identidad Institucional
+              </p>
+              <h2
+                id="features-title"
+                className="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+              >
+                Por qué elegir la Técnica N°7 &ldquo;Manuel Sadosky&rdquo;
+              </h2>
+              <p className="text-base leading-relaxed text-muted-foreground">
+                Formación secundaria técnica centrada en la práctica, el trabajo en equipo y el
+                vínculo directo con la comunidad productiva de la región sur.
+              </p>
+            </div>
 
-        {/* Bento Grid */}
-        <motion.div
-          className="mb-20 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          {features.map((feature) => (
-            <motion.article
-              key={feature.title}
-              variants={staggerItem}
-              transition={{ duration: 0.35, ease: 'easeOut' }}
-              className={cn(
-                'card-elegant group relative flex flex-col overflow-hidden rounded-2xl border p-6',
-                feature.featured && 'bg-gradient-card',
-                feature.span
-              )}
-            >
-              {feature.featured ? (
-                <div className="grid h-full gap-6 lg:grid-cols-2">
-                  <div className="space-y-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-primary shadow-lg transition-transform duration-300 group-hover:scale-110">
-                      <feature.icon className="h-7 w-7 text-white" aria-hidden="true" />
-                    </div>
-                    <h3 className="font-heading text-2xl font-bold text-foreground">{feature.title}</h3>
-                    <p className="leading-relaxed text-muted-foreground">{feature.description}</p>
-                    <p className="text-sm font-semibold text-primary">{feature.stats}</p>
-                  </div>
-                  <ul className="flex flex-col justify-center gap-3">
-                    {labHighlights.map((lab) => (
-                      <li
-                        key={lab.label}
-                        className="flex items-center gap-3 rounded-xl border border-border bg-background/70 px-4 py-3"
-                      >
-                        <lab.icon className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-                        <span className="text-sm font-medium text-foreground">{lab.label}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : (
-                <div className="flex h-full flex-col space-y-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 transition-colors duration-300 group-hover:bg-primary/20">
-                    <feature.icon className="h-6 w-6 text-primary" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-heading text-lg font-bold text-foreground">{feature.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
-                  <p className="mt-auto pt-2 text-sm font-semibold text-primary">{feature.stats}</p>
-                </div>
-              )}
-            </motion.article>
-          ))}
-        </motion.div>
-
-        {/* Achievements Section */}
-        <motion.div
-          className="rounded-3xl bg-gradient-primary p-8 text-white lg:p-12"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.4 }}
-        >
-          <div className="mb-12 space-y-6 text-center">
-            <h3 className="font-heading text-3xl font-bold lg:text-4xl">
-              Nuestra Trayectoria en Números
-            </h3>
-            <p className="mx-auto max-w-2xl text-xl text-white/85">
-              Más de un siglo de compromiso con la educación técnica de calidad,
-              formando profesionales que lideran el desarrollo tecnológico.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
-            {achievements.map((achievement) => (
-              <div key={achievement.label} className="space-y-2 text-center">
-                <div className="font-heading text-4xl font-bold lg:text-5xl">
-                  {achievement.number}
-                </div>
-                <div className="text-lg font-medium text-white/85">{achievement.label}</div>
+            <figure className="overflow-hidden rounded-xl border border-border bg-card">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                <img
+                  src={fotoalumnos}
+                  alt="Estudiantes de la E.E.S.T. N°7 Manuel Sadosky en actividad escolar"
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
               </div>
-            ))}
-          </div>
-        </motion.div>
+              <figcaption className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
+                Estudiantes de la E.E.S.T. N°7 en actividades de formación técnica y proyectos comunitarios.
+              </figcaption>
+            </figure>
 
-        {/* Call to Action */}
-        <motion.div
-          className="mt-16 space-y-6 text-center"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.3 }}
-        >
-          <div className="space-y-3">
-            <BookOpen className="mx-auto h-12 w-12 text-primary" aria-hidden="true" />
-            <h3 className="font-heading text-3xl font-bold text-foreground">
-              Comenzá tu futuro técnico hoy
-            </h3>
-            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-              Unite a nuestra comunidad educativa y formá parte de la próxima generación
-              de técnicos especializados.
-            </p>
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
+              <Button
+                asChild
+                className="w-full bg-primary font-semibold text-primary-foreground hover:bg-primary-dark sm:w-auto"
+              >
+                <Link to="/historia">
+                  <span>Conocer nuestra historia</span>
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="w-full border-border bg-card font-semibold text-foreground hover:bg-secondary sm:w-auto"
+              >
+                <Link to="/bolsa-trabajo">Pasantías y Bolsa de Trabajo</Link>
+              </Button>
+            </div>
           </div>
 
-          <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <Button
-              asChild
-              size="lg"
-              className="btn-glow bg-gradient-primary px-8 py-3 font-bold text-white shadow-lg transition-all duration-300 hover:opacity-90 hover:shadow-xl"
-            >
-              <Link to="/contacto">Solicitar Información</Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="border-2 border-primary px-8 py-3 font-bold text-primary transition-all duration-300 hover:bg-primary hover:text-primary-foreground"
-            >
-              <Link to="/tour-virtual">Conocer Campus</Link>
-            </Button>
+          {/* Right Structured Ledger */}
+          <div className="min-w-0 lg:col-span-7">
+            <div className="divide-y divide-border rounded-xl border border-border bg-card">
+              {institutionalPillars.map((pillar) => (
+                <article key={pillar.number} className="grid gap-3 p-5 sm:grid-cols-[3.5rem_1fr] sm:gap-4 sm:p-6">
+                  <span className="font-mono text-sm font-semibold text-primary">
+                    {pillar.number}
+                  </span>
+                  <div className="min-w-0 space-y-1.5">
+                    <h3 className="font-heading text-lg font-bold text-foreground">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {pillar.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

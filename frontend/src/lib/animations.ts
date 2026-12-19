@@ -15,7 +15,7 @@ export const DURATION = {
   slow: 0.4,
 } as const;
 
-export const viewportOnce = { once: true, amount: 0.3 } as const;
+export const viewportOnce = { once: true, amount: 0.1 } as const;
 
 export const fadeIn: Variants = {
   hidden: { opacity: 0 },

@@ -8,91 +8,78 @@ const ContactoSection = () => {
   const contactInfo = [
     {
       icon: Mail,
-      title: "Email",
-      details: ["tecnica7lomasdezamora@abc.gob.ar", "eet7lz@yahoo.com.ar"],
-      description: "Respondemos tus consultas institucionales"
+      title: 'Correos oficiales',
+      details: ['tecnica7lomasdezamora@abc.gob.ar', 'eet7lz@yahoo.com.ar'],
+      description: 'Consultas institucionales y administrativas',
     },
     {
       icon: MapPin,
-      title: "Dirección",
-      details: ["Manuel Acevedo 1864, Banfield", "Provincia de Buenos Aires"],
-      description: "a 4 cuadras de la estación"
+      title: 'Dirección',
+      details: ['Manuel Acevedo 1864, Banfield', 'Provincia de Buenos Aires'],
+      description: 'A 4 cuadras de la estación Banfield',
     },
     {
       icon: Clock,
-      title: "Horarios",
-      details: ["Lunes a Viernes: 07:30 a 18:00", "Sábados y Domingos: Cerrado"],
-      description: "Horario de atención de Secretaría"
-    }
+      title: 'Horarios de Secretaría',
+      details: ['Lunes a Viernes: 07:30 a 18:00 hs', 'Sábados y Domingos: Cerrado'],
+      description: 'Atención presencial',
+    },
   ];
 
   return (
-    <section id="contacto" className="py-20 bg-background">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center space-y-4 mb-16">
-          <h2 className="font-heading font-bold text-4xl lg:text-5xl text-foreground">
-            <span className="text-primary">Contactanos</span>
+    <section id="contacto" className="bg-background py-16 lg:py-24">
+      <div className="container mx-auto">
+        <div className="mb-12 max-w-2xl space-y-3">
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+            Contacto
+          </p>
+          <h2 className="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            Contactanos
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            ¿Tenés dudas sobre nuestras carreras o el proceso de inscripción? 
-            Estamos aquí para ayudarte a dar el primer paso hacia tu futuro técnico.
+          <p className="text-base leading-relaxed text-muted-foreground">
+            ¿Tenés dudas sobre nuestras carreras o el proceso de inscripción? Comunicate con nuestra Secretaría.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Information */}
-          <div className="space-y-8">
-            <div className="space-y-6">
-              <h3 className="font-heading font-bold text-2xl text-foreground">
-                Información de Contacto
-              </h3>
-              
-              <div className="grid gap-6">
-                {contactInfo.map((info, index) => (
-                  <Card key={index} className="card-elegant">
-                    <CardContent className="p-6">
-                      <div className="flex items-start space-x-4">
-                        <div className="w-12 h-12 bg-gradient-primary rounded-lg flex items-center justify-center flex-shrink-0">
-                          <info.icon className="h-6 w-6 text-white" />
-                        </div>
-                        <div className="space-y-2">
-                          <h4 className="font-heading font-bold text-lg text-foreground">
-                            {info.title}
-                          </h4>
-                          <div className="space-y-1">
-                            {info.details.map((detail, idx) => (
-                              <p key={idx} className="text-foreground font-medium">
-                                {detail}
-                              </p>
-                            ))}
-                          </div>
-                          <p className="text-sm text-muted-foreground">
-                            {info.description}
-                          </p>
-                        </div>
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="min-w-0 space-y-6">
+            <div className="grid gap-4">
+              {contactInfo.map((info) => (
+                <Card key={info.title} className="card-elegant">
+                  <CardContent className="p-5">
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <info.icon className="h-5 w-5" aria-hidden="true" />
                       </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+                      <div className="min-w-0 space-y-1">
+                        <h3 className="font-heading text-base font-bold text-foreground">{info.title}</h3>
+                        {info.details.map((detail) => (
+                          <p key={detail} className="break-all text-sm font-medium text-foreground sm:break-normal">
+                            {detail}
+                          </p>
+                        ))}
+                        <p className="text-xs text-muted-foreground">{info.description}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
 
-            {/* Map */}
             <Card className="card-elegant overflow-hidden">
-              <div className="p-3.5 sm:p-4 bg-muted/40 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-foreground">
-                  <MapPin className="h-4 w-4 text-primary shrink-0" />
-                  <span>Manuel Acevedo 1864, Banfield &bull; Provincia de Buenos Aires (a 4 cuadras de la estación)</span>
+              <div className="flex flex-col justify-between gap-2 border-b border-border bg-surface p-4 sm:flex-row sm:items-center">
+                <div className="flex items-start gap-2 text-xs font-semibold text-foreground sm:items-center sm:text-sm">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary sm:mt-0" aria-hidden="true" />
+                  <span>Manuel Acevedo 1864, Banfield &middot; Provincia de Buenos Aires (a 4 cuadras de la estación)</span>
                 </div>
                 <a
                   href="https://maps.google.com/?q=Manuel+Acevedo+1864,+Banfield,+Provincia+de+Buenos+Aires"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-primary hover:underline font-semibold flex items-center gap-1 shrink-0"
+                  className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-primary hover:underline"
                 >
                   <span>Abrir en Google Maps</span>
-                  <ExternalLink className="h-3 w-3" />
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               </div>
               <CardContent className="p-0">
@@ -104,102 +91,60 @@ const ContactoSection = () => {
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Ubicación de Manuel Acevedo 1864, Banfield, Provincia de Buenos Aires (a 4 cuadras de la estación)"
+                  title="Ubicación de Manuel Acevedo 1864, Banfield, Provincia de Buenos Aires"
                 />
               </CardContent>
             </Card>
           </div>
 
-          {/* Contact Form */}
-          <div className="space-y-8">
+          <div className="min-w-0 space-y-6">
             <Card className="card-elegant">
               <CardHeader>
-                <CardTitle className="font-heading text-2xl text-foreground flex items-center">
-                  <MessageCircle className="mr-3 h-6 w-6 text-primary" />
-                  Envianos un Mensaje
+                <CardTitle className="flex items-center gap-2.5 font-heading text-xl text-foreground">
+                  <MessageCircle className="h-5 w-5 text-primary" aria-hidden="true" />
+                  <span>Envianos un Mensaje</span>
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-foreground">
-                      Nombre *
-                    </label>
-                    <Input 
-                      placeholder="Tu nombre completo"
-                      className="bg-surface border-input-border focus:border-primary"
-                    />
+              <CardContent className="space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium text-foreground">Nombre *</label>
+                    <Input placeholder="Tu nombre completo" className="bg-background" />
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-foreground">
-                      Email *
-                    </label>
-                    <Input 
-                      type="email"
-                      placeholder="tu@email.com"
-                      className="bg-surface border-input-border focus:border-primary"
-                    />
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium text-foreground">Email *</label>
+                    <Input type="email" placeholder="tu@email.com" className="bg-background" />
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">
-                    Teléfono
-                  </label>
-                  <Input 
-                    placeholder="Tu número de teléfono"
-                    className="bg-surface border-input-border focus:border-primary"
-                  />
+                <div className="space-y-1.5">
+                  <label className="text-sm font-medium text-foreground">Asunto</label>
+                  <Input placeholder="¿En qué podemos ayudarte?" className="bg-background" />
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">
-                    Asunto
-                  </label>
-                  <Input 
-                    placeholder="¿En qué podemos ayudarte?"
-                    className="bg-surface border-input-border focus:border-primary"
-                  />
+                <div className="space-y-1.5">
+                  <label className="text-sm font-medium text-foreground">Mensaje *</label>
+                  <Textarea placeholder="Contanos sobre tu consulta..." rows={5} className="resize-none bg-background" />
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">
-                    Mensaje *
-                  </label>
-                  <Textarea 
-                    placeholder="Contanos sobre tu consulta..."
-                    rows={6}
-                    className="bg-surface border-input-border focus:border-primary resize-none"
-                  />
-                </div>
-
-                <Button 
-                  className="w-full bg-gradient-primary hover:opacity-90 font-bold py-3 btn-glow"
-                  size="lg"
-                >
-                  <Send className="mr-2 h-5 w-5" />
+                <Button className="w-full bg-primary font-semibold text-primary-foreground hover:bg-primary-dark" size="lg">
+                  <Send className="mr-2 h-4 w-4" aria-hidden="true" />
                   Enviar Mensaje
                 </Button>
-
-                <p className="text-xs text-muted-foreground text-center">
-                  * Campos obligatorios. Te responderemos en un plazo máximo de 24 horas.
-                </p>
               </CardContent>
             </Card>
 
-            {/* Quick Actions */}
-            <div>
-              <Button 
-                asChild
-                className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-bold py-3 shadow-xs rounded-xl"
-                size="lg"
-              >
-                <a href="mailto:tecnica7lomasdezamora@abc.gob.ar">
-                  <Mail className="mr-2 h-5 w-5" />
-                  Enviar Email Oficial
-                </a>
-              </Button>
-            </div>
+            <Button
+              asChild
+              variant="outline"
+              className="w-full border-border bg-card font-semibold text-foreground hover:border-primary hover:text-primary"
+              size="lg"
+            >
+              <a href="mailto:tecnica7lomasdezamora@abc.gob.ar">
+                <Mail className="mr-2 h-4 w-4" aria-hidden="true" />
+                Escribir a tecnica7lomasdezamora@abc.gob.ar
+              </a>
+            </Button>
           </div>
         </div>
       </div>

@@ -1,97 +1,88 @@
-import { Briefcase, Building, Code, Film, Handshake } from "lucide-react";
-import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Building2, Code2, Film, Handshake } from 'lucide-react';
+import PageHeader from '@/components/PageHeader';
+
+const pasantias = [
+  { name: 'BACOPE S.A.', description: 'Fabricación de equipos de refrigeración.' },
+  { name: 'Hangar', description: 'Centro de servicios para mantenimiento de vehículos.' },
+  { name: 'CreaPack', description: 'Soluciones de packaging industrial.' },
+  { name: 'EGEO', description: 'Equipamiento e instrumental odontológico.' },
+  { name: 'Municipalidad de Lomas de Zamora', description: 'Gestión pública y proyectos comunitarios.' },
+];
+
+const opportunities = [
+  {
+    icon: Building2,
+    title: 'Pasantías Educativas (7° Año)',
+    description:
+      'Los estudiantes del último año realizan prácticas profesionalizantes en empresas y organismos de la región, aplicando los saberes técnicos en entornos reales.',
+  },
+  {
+    icon: Code2,
+    title: 'Inserción para Programación',
+    description:
+      'Articulación con programas de capacitación tecnológica como Oracle ONE y espacios de vinculación con empresas del sector de software.',
+  },
+  {
+    icon: Handshake,
+    title: 'Visitas y Colaboraciones',
+    description:
+      'Encuentros formativos, charlas técnicas con organizaciones como Junior Achievement / Oracle y proyectos comunitarios junto al municipio.',
+  },
+  {
+    icon: Film,
+    title: 'Emprendimientos y Trabajo Independiente',
+    description:
+      'Formación orientada a proyectos propios de desarrollo web, software a medida, diseño gráfico y producción audiovisual.',
+  },
+];
 
 const BolsaTrabajo = () => {
-  const pasantias = [
-    { name: "BACOPE S.A.", description: "Fabricación de equipos de refrigeración." },
-    { name: "Hangar", description: "Centro de servicios para mantenimiento de vehículos." },
-    { name: "CreaPack", description: "Soluciones de packaging innovadoras." },
-    { name: "EGEO", description: "Equipamiento e instrumental odontológico." },
-    { name: "Municipalidad de Lomas de Zamora", description: "Gestión pública y proyectos comunitarios." },
-  ];
-
-  const opportunities = [
-    {
-      icon: <Building className="w-10 h-10 text-primary" />,
-      title: "Pasantías Educativas",
-      description: "Nuestros estudiantes de 7º año realizan pasantías en empresas de primer nivel, aplicando sus conocimientos en un entorno laboral real.",
-      details: pasantias.map(p => p.name).join(", ") + ".",
-    },
-    {
-      icon: <Code className="w-10 h-10 text-primary" />,
-      title: "Oportunidades para Programadores",
-      description: "Recomendamos el curso de Oracle ONE, que brinda acceso a una bolsa de trabajos exclusiva con empresas aliadas de Oracle.",
-      details: "Una excelente puerta de entrada al mundo laboral de la tecnología.",
-    },
-    {
-      icon: <Handshake className="w-10 h-10 text-primary" />,
-      title: "Actividades y Colaboraciones",
-      description: "Fomentamos el contacto con el mundo profesional a través de visitas a empresas como Oracle (Junior Achievement) y proyectos con la Municipalidad.",
-      details: "Experiencia práctica en cortometrajes, visitas al teatro y más.",
-    },
-    {
-      icon: <Film className="w-10 h-10 text-primary" />,
-      title: "Trabajo Freelance",
-      description: "Preparamos a los estudiantes para el mundo del trabajo independiente, desarrollando y vendiendo software o servicios de edición de video.",
-      details: "Nuestros egresados son emprendedores y creativos.",
-    },
-  ];
-
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-16 pt-32">
-        <motion.div
-          className="text-center space-y-6"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="w-24 h-24 bg-gradient-to-br from-primary to-blue-700 rounded-3xl flex items-center justify-center mx-auto shadow-lg">
-            <Briefcase className="h-12 w-12 text-white" />
-          </div>
-          <h1 className="font-heading font-bold text-4xl lg:text-6xl text-foreground">
-            Bolsa de <span className="text-primary">Trabajo</span>
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Descubre las oportunidades laborales y de desarrollo profesional que te esperan.
-          </p>
-        </motion.div>
+    <div className="min-h-screen bg-background">
+      <PageHeader
+        badge="Prácticas Profesionalizantes y Egresados"
+        title="Bolsa de"
+        highlight="Trabajo"
+        description="Pasantías educativas de 7° año, vinculación con organizaciones locales y oportunidades de desarrollo profesional para estudiantes y egresados."
+        breadcrumb={[{ label: 'Bolsa de Trabajo' }]}
+      />
 
-        <motion.div
-          className="mt-20 grid md:grid-cols-2 gap-10"
-          initial="hidden"
-          animate="visible"
-          variants={{
-            visible: {
-              transition: {
-                staggerChildren: 0.2,
-              },
-            },
-          }}
-        >
-          {opportunities.map((opp, index) => (
-            <motion.div
-              key={index}
-              variants={{
-                hidden: { opacity: 0, y: 50 },
-                visible: { opacity: 1, y: 0 },
-              }}
-            >
-              <Card className="h-full bg-white rounded-xl shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 ease-in-out">
-                <CardHeader className="flex flex-row items-center gap-4">
-                  <div className="flex-shrink-0">{opp.icon}</div>
-                  <CardTitle className="font-heading text-2xl text-foreground">{opp.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-base text-muted-foreground">{opp.description}</p>
-                  <p className="text-sm text-gray-500 pt-2 border-t border-gray-200">{opp.details}</p>
-                </CardContent>
-              </Card>
-            </motion.div>
+      <div className="container mx-auto space-y-12 py-12 lg:py-16">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {opportunities.map((opp) => (
+            <article key={opp.title} className="rounded-xl border border-border bg-card p-6 sm:p-7 space-y-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <opp.icon className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h2 className="font-heading text-xl font-bold text-foreground">{opp.title}</h2>
+              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {opp.description}
+              </p>
+            </article>
           ))}
-        </motion.div>
-      </main>
+        </div>
+
+        {/* Empresas y organismos con pasantías */}
+        <section className="rounded-xl border border-border bg-card p-6 sm:p-8">
+          <div className="mb-6 space-y-1.5 border-b border-border pb-4">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+              Convenios y prácticas
+            </p>
+            <h2 className="font-heading text-xl font-bold text-foreground sm:text-2xl">
+              Organizaciones y empresas de pasantías
+            </h2>
+          </div>
+
+          <ul className="divide-y divide-border">
+            {pasantias.map((org) => (
+              <li key={org.name} className="flex flex-col gap-1 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <span className="font-heading font-bold text-foreground">{org.name}</span>
+                <span className="text-sm text-muted-foreground">{org.description}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </div>
   );
 };

@@ -21,7 +21,7 @@ export const schoolNewsData: NewsItem[] = [
   {
     id: 'expo-tecnica',
     title: 'Muestra Anual y Expo Técnica: Innovación y Proyectos Estudiantiles',
-    summary: 'Los estudiantes de ciclo superior presentaron sus proyectos integradores: sistemas de software, robótica industrial, circuitos y producciones audiovisuales ante toda la comunidad.',
+    summary: 'Los estudiantes de ciclo superior presentaron sus proyectos integradores: sistemas de software, desarrollos web y con Arduino, y producciones audiovisuales y multimediales ante toda la comunidad.',
     category: 'Especialidades',
     date: 'Reciente',
     image: patioColegio,
